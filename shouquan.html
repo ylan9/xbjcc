@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<title>微信授权</title>
+		<style>
+			html,
+			body {
+				
+			}
+			
+			.title {
+				margin: 20px 15px 10px;
+				color: #6d6d72;
+				font-size: 15px;
+				padding-bottom: 51px;
+			}
+			*{
+				margin: 0px;
+				padding: 0px;
+			}
+			.head-div{
+				height:8rem;
+				width:100%;
+				background: #fff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+			}
+			.logo{
+				width: 3.4rem;
+				height: 3.4rem;
+				background-color: #000;
+				border-radius: 1rem;
+			}
+			.huanying{
+				font-size: 14px;
+				margin-top: 0.5rem;
+				color: #333;
+			}
+			.form-div{
+				margin: 1rem;
+				font-size: 14px;;
+			}
+			.form-item{
+				margin-top: 1rem;
+			}
+			.item-input{
+				background-color: #f9fafb;
+				display: flex;
+				align-items: center;
+				justify-content: left;
+				flex-direction: row;
+				box-sizing: border-box;
+				padding: 0.2rem 1rem;
+				border-radius: 0.6rem;
+				height: 3rem;
+			}
+			.item-icon{
+				width: 1.2rem;
+				height: 1.2rem;
+				background-color: black;
+			}
+			.item-input input{
+				height:2rem;
+				flex:1;
+				border: 0px;
+				margin-left: 1rem;
+				background-color: #efefef;
+				outline: none;
+				
+			}
+			.miaoshu{
+				width: 100%;
+				min-height:3rem;
+				background: #eff6ff;
+				margin-top: 4rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #fff;
+				border-radius: 0.6rem;
+				padding: 1rem ;
+				box-sizing: border-box;
+				border: 1px solid #dbeafe;
+				color:#666;
+				font-size: 12px;
+				
+			}
+			.btn-login{
+				width: 100%;
+				height:3rem;
+				background: #089d13;
+				margin-top: 2rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #fff;
+				border-radius: 0.6rem;
+			}
+			.btn-jujue{
+				background: #fff;
+				margin-top: 1rem;
+				color: #333;
+				border: 1px solid #ccc;
+			}
+			.div-foot{
+				position:fixed;
+				width: 100%;
+				bottom: 0px;
+				min-height: 5rem;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+
+	<body >
+		<div class="head-div">
+			<img class="logo"/>
+			<span class="huanying">西部建材城</span>
+			<span style="color: #888;font-size: 12px;">申请获取以下权限</span>
+		</div>
+		
+		<div>
+			<div class="form-div">
+				<div class="form-item" style="display: flex;flex-direction: row;background-color: #f9fafb;padding: 1rem;border-radius: 0.6rem;">
+					<div>
+						<svg t="1772977552517" class="icon" viewBox="0 0 1024 1024"
+						version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4706" 
+						style="height:3rem;width:3rem;"><path d="M337.387283 341.82659c-17.757225 0-35.514451 11.83815-35.514451 29.595375s17.757225 29.595376 35.514451 29.595376 29.595376-11.83815 29.595376-29.595376c0-18.49711-11.83815-29.595376-29.595376-29.595375zM577.849711 513.479769c-11.83815 0-22.936416 12.578035-22.936416 23.6763 0 12.578035 11.83815 23.676301 22.936416 23.676301 17.757225 0 29.595376-11.83815 29.595376-23.676301s-11.83815-23.676301-29.595376-23.6763zM501.641618 401.017341c17.757225 0 29.595376-12.578035 29.595376-29.595376 0-17.757225-11.83815-29.595376-29.595376-29.595375s-35.514451 11.83815-35.51445 29.595375 17.757225 29.595376 35.51445 29.595376zM706.589595 513.479769c-11.83815 0-22.936416 12.578035-22.936416 23.6763 0 12.578035 11.83815 23.676301 22.936416 23.676301 17.757225 0 29.595376-11.83815 29.595376-23.676301s-11.83815-23.676301-29.595376-23.6763z" fill="#28C445" p-id="4707"></path><path d="M510.520231 2.959538C228.624277 2.959538 0 231.583815 0 513.479769s228.624277 510.520231 510.520231 510.520231 510.520231-228.624277 510.520231-510.520231-228.624277-510.520231-510.520231-510.520231zM413.595376 644.439306c-29.595376 0-53.271676-5.919075-81.387284-12.578034l-81.387283 41.433526 22.936416-71.768786c-58.450867-41.433526-93.965318-95.445087-93.965317-159.815029 0-113.202312 105.803468-201.988439 233.803468-201.98844 114.682081 0 216.046243 71.028902 236.023121 166.473989-7.398844-0.739884-14.797688-1.479769-22.196532-1.479769-110.982659 1.479769-198.289017 85.086705-198.289017 188.67052 0 17.017341 2.959538 33.294798 7.398844 49.572255-7.398844 0.739884-15.537572 1.479769-22.936416 1.479768z m346.265896 82.867052l17.757225 59.190752-63.630058-35.514451c-22.936416 5.919075-46.612717 11.83815-70.289017 11.83815-111.722543 0-199.768786-76.947977-199.768786-172.393063-0.739884-94.705202 87.306358-171.653179 198.289017-171.65318 105.803468 0 199.028902 77.687861 199.028902 172.393064 0 53.271676-34.774566 100.624277-81.387283 136.138728z" fill="#28C445" p-id="4708"></path>
+						</svg>
+					</div>
+					<div style="display: flex;flex-direction:column;justify-content: center;margin-left: 1rem;">
+						<div style="font-size: 16px;">微信用户</div>
+						<div style="font-size: 12px;color:#666;margin-top: 0.2rem;">使用微信账号登录</div>
+					</div>
+				</div>
+				
+				<div class="form-item">
+					<div class="item-input">
+						<svg t="1772980907378" class="icon" style="width: 1.2rem;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8188" ><path d="M511.999994 0C229.205543 0 0.020822 229.226376 0.020822 512.020827c0 282.752797 229.184721 511.979173 511.979173 511.979173s511.979173-229.226376 511.979173-511.979173C1023.979167 229.226376 794.794446 0 511.999994 0zM815.371918 318.95082l-346.651263 461.201969c-10.830249 14.370907-27.32555 23.409999-45.27877 24.742952-1.582882 0.124964-3.12411 0.166619-4.665338 0.166619-16.328682 0-32.074198-6.373185-43.779197-17.911565l-192.903389-189.44604c-24.617988-24.20144-24.992881-63.731847-0.791441-88.349835 24.20144-24.659643 63.731847-24.951226 88.349835-0.833096l142.042875 139.501932 303.788472-404.2182c20.744091-27.575479 59.899605-33.115568 87.516739-12.413131C830.534266 252.219827 836.116009 291.375341 815.371918 318.95082z" fill="#089d13" p-id="8189" data-spm-anchor-id="a313x.search_index.0.i12.59253a81zfNUMO" class="selected"></path></svg>
+						<span style="margin-left: 0.4rem;">获取你的昵称、头像</span>
+					</div>
+				</div>
+				<div class="form-item">
+					<div class="item-input">
+						<svg t="1772980907378" class="icon" style="width: 1.2rem;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8188" ><path d="M511.999994 0C229.205543 0 0.020822 229.226376 0.020822 512.020827c0 282.752797 229.184721 511.979173 511.979173 511.979173s511.979173-229.226376 511.979173-511.979173C1023.979167 229.226376 794.794446 0 511.999994 0zM815.371918 318.95082l-346.651263 461.201969c-10.830249 14.370907-27.32555 23.409999-45.27877 24.742952-1.582882 0.124964-3.12411 0.166619-4.665338 0.166619-16.328682 0-32.074198-6.373185-43.779197-17.911565l-192.903389-189.44604c-24.617988-24.20144-24.992881-63.731847-0.791441-88.349835 24.20144-24.659643 63.731847-24.951226 88.349835-0.833096l142.042875 139.501932 303.788472-404.2182c20.744091-27.575479 59.899605-33.115568 87.516739-12.413131C830.534266 252.219827 836.116009 291.375341 815.371918 318.95082z" fill="#089d13" p-id="8189" data-spm-anchor-id="a313x.search_index.0.i12.59253a81zfNUMO" class="selected"></path></svg>
+						<span style="margin-left: 0.4rem;">获取你的手机号</span>
+					</div>
+				</div>
+				<div class="form-item">
+					<div class="item-input">
+						<svg t="1772980907378" class="icon" style="width: 1.2rem;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8188" ><path d="M511.999994 0C229.205543 0 0.020822 229.226376 0.020822 512.020827c0 282.752797 229.184721 511.979173 511.979173 511.979173s511.979173-229.226376 511.979173-511.979173C1023.979167 229.226376 794.794446 0 511.999994 0zM815.371918 318.95082l-346.651263 461.201969c-10.830249 14.370907-27.32555 23.409999-45.27877 24.742952-1.582882 0.124964-3.12411 0.166619-4.665338 0.166619-16.328682 0-32.074198-6.373185-43.779197-17.911565l-192.903389-189.44604c-24.617988-24.20144-24.992881-63.731847-0.791441-88.349835 24.20144-24.659643 63.731847-24.951226 88.349835-0.833096l142.042875 139.501932 303.788472-404.2182c20.744091-27.575479 59.899605-33.115568 87.516739-12.413131C830.534266 252.219827 836.116009 291.375341 815.371918 318.95082z" fill="#089d13" p-id="8189" data-spm-anchor-id="a313x.search_index.0.i12.59253a81zfNUMO" class="selected"></path></svg>
+						<span style="margin-left: 0.4rem;">获取你的地区信息</span>
+					</div>
+				</div>
+				
+				<div class="miaoshu">
+					授权后,我们将获得上述信息用于为你提供服务,你可以随时在设置中取消授权
+				</div>
+				<div class="btn-login">
+					<a href="main.html">允许</a>
+				</div>
+				<div class="btn-login btn-jujue">
+					拒绝
+				</div>
+			</div>
+		</div>
+		
+		<script type="text/javascript">
+			
+		</script>
+	</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<title>首页</title>
+		<style>
+			html,
+			body {
+				
+			}
+			
+			.title {
+				margin: 20px 15px 10px;
+				color: #6d6d72;
+				font-size: 15px;
+				padding-bottom: 51px;
+			}
+			*{
+				margin: 0px;
+				padding: 0px;
+			}
+			.head-div{
+				height:8rem;
+				width:100%;
+				background: linear-gradient(
+90deg, #7d21bc, #7a99f5);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+			}
+			.logo{
+				width: 2.4rem;
+				height: 2.4rem;
+				background-color: #fff;
+				border-radius: 50%;
+			}
+			.huanying{
+				font-size: 14px;
+				margin-top: 0.5rem;
+				color: #fff;
+			}
+			.form-div{
+				margin: 1rem;
+				font-size: 14px;;
+			}
+			.form-item{
+				margin-top: 1rem;
+			}
+			.item-input{
+				background-color: #efefef;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: row;
+				box-sizing: border-box;
+				padding: 0.2rem 1rem;
+				border-radius: 0.6rem;
+				height: 3rem;
+				border: 1px solid #ccc;
+			}
+			.item-icon{
+				width: 1.2rem;
+				height: 1.2rem;
+				background-color: black;
+			}
+			.item-input input{
+				height:2rem;
+				flex:1;
+				border: 0px;
+				margin-left: 1rem;
+				background-color: #efefef;
+				outline: none;
+				
+			}
+			.btn-login{
+				width: 100%;
+				height:3rem;
+				background: linear-gradient(45deg, #7d21bc, #7a99f5);
+				margin-top: 4rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #fff;
+				border-radius: 0.6rem;
+			}
+			.div-foot{
+				position:fixed;
+				width: 100%;
+				bottom: 0px;
+				min-height: 5rem;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+
+	<body >
+		<div class="head-div">
+			<img class="logo"/>
+			<span class="huanying">欢迎登录</span>
+		</div>
+		
+		<div>
+			<div class="form-div">
+				<div class="form-item">
+					<div class="item-label">手机号</div>
+					<div class="item-input">
+						<svg t="1772977794293" class="icon" style="width: 1.4rem;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6026" ><path d="M724.350707 63.353535H297.787475C253.310707 63.353535 217.212121 99.555556 217.212121 143.928889v736.245656c0 44.476768 36.20202 80.575354 80.575354 80.575354h426.563232c44.476768 0 80.575354-36.20202 80.575354-80.575354V143.928889c0-44.476768-36.098586-80.575354-80.575354-80.575354zM297.787475 104.727273h426.563232c21.617778 0 39.201616 17.583838 39.201616 39.201616V179.717172H258.585859v-35.788283C258.585859 122.311111 276.169697 104.727273 297.787475 104.727273zM258.585859 221.090909h505.069899v527.72202H258.585859V221.090909z m465.764848 698.285253H297.787475c-21.617778 0-39.201616-17.583838-39.201616-39.201617v-89.987878h505.069899v89.987878c-0.103434 21.617778-17.687273 39.201616-39.305051 39.201617z m0 0" fill="#565656" p-id="6027"></path><path d="M435.975758 149.721212h150.083232c8.274747 0 14.99798-6.723232 14.99798-14.99798 0-8.274747-6.723232-14.99798-14.99798-14.997979H435.975758c-8.274747 0-14.99798 6.723232-14.99798 14.997979 0 8.274747 6.723232 14.99798 14.99798 14.99798z m0 0M457.490101 855.660606c0 19.135354 10.214141 36.822626 26.789495 46.403232 16.575354 9.567677 37.003636 9.567677 53.57899 0a53.575111 53.575111 0 0 0 26.789495-46.403232c0-29.595152-23.983838-53.57899-53.57899-53.57899-29.595152 0-53.57899 23.983838-53.57899 53.57899z m0 0" fill="#565656" p-id="6028"></path></svg>
+						<input type="text" placeholder="请输入手机号"/>
+					</div>
+				</div>
+				<div class="form-item">
+					<div class="item-label">密码</div>
+					<div class="item-input">
+						<svg t="1772977896868" class="icon" style="width: 1.2rem;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7096" ><path d="M916.21 1024H107.79c-29.777 0-53.895-24.145-53.895-53.895V485.053c0-29.777 24.118-53.895 53.894-53.895h80.843v-107.79C188.632 144.761 333.42 0 512 0c178.58 0 323.368 144.761 323.368 323.368v107.79h80.843c29.776 0 53.894 24.118 53.894 53.895v485.052c0 29.75-24.118 53.895-53.894 53.895zM781.475 323.368c0-148.83-120.644-269.473-269.474-269.473-148.83 0-269.474 120.643-269.474 269.473v107.79h538.948v-107.79zM916.21 485.053H107.789v485.052h808.422V485.053zM512 592.843c14.875 0 26.947 12.072 26.947 26.946v215.58c0 14.874-12.072 26.947-26.947 26.947s-26.947-12.073-26.947-26.948V619.79c0-14.874 12.072-26.947 26.947-26.947z" p-id="7097"></path></svg>
+						<input type="text" placeholder="请输入密码"/>
+					</div>
+				</div>
+				
+				<div class="btn-login" onclick="location.assign('main.html')">
+					登录
+				</div>
+			</div>
+		</div>
+		
+		<div class="div-foot">
+			
+			<div style="position: relative;height:1px;
+			
+			border: 1px #ccc solid;width: 90%;border-bottom: 0px;
+			text-align: center;
+			margin: 0 auto;">
+				<span style="position: relative;
+				padding: 0 0.4rem;
+				height: 2rem;line-height: 2rem;
+				top: -1rem;display: inline-block;background-color: #fff;">其他登录方式</span>
+			</div>
+			
+			<div style="margin-top: 2rem;display: flex;align-items: center;justify-content: center;">
+				<a style="display: block;border-radius: 50%;
+				height:3rem;width:3rem;" href="shouquan.html">
+				<svg t="1772977552517" class="icon" viewBox="0 0 1024 1024" 
+				version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4706" 
+				width="100%" height="100%"><path d="M337.387283 341.82659c-17.757225 0-35.514451 11.83815-35.514451 29.595375s17.757225 29.595376 35.514451 29.595376 29.595376-11.83815 29.595376-29.595376c0-18.49711-11.83815-29.595376-29.595376-29.595375zM577.849711 513.479769c-11.83815 0-22.936416 12.578035-22.936416 23.6763 0 12.578035 11.83815 23.676301 22.936416 23.676301 17.757225 0 29.595376-11.83815 29.595376-23.676301s-11.83815-23.676301-29.595376-23.6763zM501.641618 401.017341c17.757225 0 29.595376-12.578035 29.595376-29.595376 0-17.757225-11.83815-29.595376-29.595376-29.595375s-35.514451 11.83815-35.51445 29.595375 17.757225 29.595376 35.51445 29.595376zM706.589595 513.479769c-11.83815 0-22.936416 12.578035-22.936416 23.6763 0 12.578035 11.83815 23.676301 22.936416 23.676301 17.757225 0 29.595376-11.83815 29.595376-23.676301s-11.83815-23.676301-29.595376-23.6763z" fill="#28C445" p-id="4707"></path><path d="M510.520231 2.959538C228.624277 2.959538 0 231.583815 0 513.479769s228.624277 510.520231 510.520231 510.520231 510.520231-228.624277 510.520231-510.520231-228.624277-510.520231-510.520231-510.520231zM413.595376 644.439306c-29.595376 0-53.271676-5.919075-81.387284-12.578034l-81.387283 41.433526 22.936416-71.768786c-58.450867-41.433526-93.965318-95.445087-93.965317-159.815029 0-113.202312 105.803468-201.988439 233.803468-201.98844 114.682081 0 216.046243 71.028902 236.023121 166.473989-7.398844-0.739884-14.797688-1.479769-22.196532-1.479769-110.982659 1.479769-198.289017 85.086705-198.289017 188.67052 0 17.017341 2.959538 33.294798 7.398844 49.572255-7.398844 0.739884-15.537572 1.479769-22.936416 1.479768z m346.265896 82.867052l17.757225 59.190752-63.630058-35.514451c-22.936416 5.919075-46.612717 11.83815-70.289017 11.83815-111.722543 0-199.768786-76.947977-199.768786-172.393063-0.739884-94.705202 87.306358-171.653179 198.289017-171.65318 105.803468 0 199.028902 77.687861 199.028902 172.393064 0 53.271676-34.774566 100.624277-81.387283 136.138728z" fill="#28C445" p-id="4708"></path></svg>
+				</a>
+			</div>
+			
+			<div class="" style="text-align: center;margin-top: 1rem;
+			font-size: 14px;margin-bottom: 1rem;">还没有账号？<a style="color: blueviolet;">立即注册</a>
+			</div>
+			
+		</div>
+		<script type="text/javascript">
+			
+		</script>
+	</body>
+
+</html>

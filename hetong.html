@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的合同</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f7;
+            font-size: 15px;
+            color: #333;
+            line-height: 1.5;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        .header {
+            background-color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            text-decoration: none;
+        }
+        
+        .back-icon {
+            width: 20px;
+            height: 20px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .container {
+            padding: 16px;
+        }
+        
+        .contract-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .contract-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .contract-item:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+        
+        .contract-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .merchant-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            max-width: 70%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-executing {
+            background-color: #e6f7ff;
+            color: #1890ff;
+        }
+        
+        .status-completed {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .status-pending {
+            background-color: #fff7e6;
+            color: #fa8c16;
+        }
+        
+        .contract-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .detail-value {
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: right;
+        }
+        
+        .amount {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .contract-number {
+            color: #1890ff;
+            font-family: monospace;
+        }
+        
+        .date {
+            color: #999;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #d9d9d9;
+        }
+        
+        .empty-text {
+            font-size: 16px;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #000;
+                color: #e5e5e7;
+            }
+            
+            .header {
+                background-color: #1c1c1e;
+                border-bottom-color: #38383a;
+            }
+            
+            .back-icon {
+                border-color: #e5e5e7;
+            }
+            
+            .header-title {
+                color: #f5f5f7;
+            }
+            
+            .contract-item {
+                background-color: #1c1c1e;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+            
+            .merchant-name, .detail-value {
+                color: #f5f5f7;
+            }
+            
+            .detail-label {
+                color: #98989d;
+            }
+            
+            .date {
+                color: #6e6e73;
+            }
+            
+            .empty-state {
+                color: #6e6e73;
+            }
+            
+            .empty-icon {
+                color: #3a3a3c;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="javascript:history.back()" class="back-btn">
+            <div class="back-icon"></div>
+        </a>
+        <h1 class="header-title">我的合同</h1>
+    </header>
+    
+    <main class="container">
+        <div class="contract-list" id="contractList">
+            <!-- 合同列表会通过JavaScript动态生成 -->
+        </div>
+    </main>
+
+    <script>
+        // 模拟合同数据
+        const contracts = [
+            {
+                id: 1,
+                merchantName: "华美建材有限公司",
+                totalAmount: 156800.00,
+                status: "executing", // executing-执行中, completed-已完成, pending-待处理
+                statusText: "执行中",
+                date: "2026-01-15",
+                contractNumber: "HT20260115001",
+                progress: "85%"
+            },
+            {
+                id: 2,
+                merchantName: "欧派装饰材料",
+                totalAmount: 89200.50,
+                status: "completed",
+                statusText: "已完成",
+                date: "2026-01-10",
+                contractNumber: "HT20260110012",
+                progress: "100%"
+            },
+            {
+                id: 3,
+                merchantName: "东方石材批发",
+                totalAmount: 234500.00,
+                status: "executing",
+                statusText: "执行中",
+                date: "2026-01-05",
+                contractNumber: "HT20260105008",
+                progress: "60%"
+            },
+            {
+                id: 4,
+                merchantName: "现代五金建材",
+                totalAmount: 56700.00,
+                status: "pending",
+                statusText: "待处理",
+                date: "2025-12-28",
+                contractNumber: "HT20251228023",
+                progress: "0%"
+            },
+            {
+                id: 5,
+                merchantName: "绿色环保涂料",
+                totalAmount: 123400.00,
+                status: "executing",
+                statusText: "执行中",
+                date: "2025-12-20",
+                contractNumber: "HT20251220015",
+                progress: "45%"
+            }
+        ];
+
+        // 渲染合同列表
+        function renderContractList() {
+            const contractListElement = document.getElementById('contractList');
+            
+            if (!contracts || contracts.length === 0) {
+                contractListElement.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📄</div>
+                        <div class="empty-text">暂无合同记录</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let contractsHTML = '';
+            
+            contracts.forEach(contract => {
+                let statusClass = '';
+                switch(contract.status) {
+                    case 'executing':
+                        statusClass = 'status-executing';
+                        break;
+                    case 'completed':
+                        statusClass = 'status-completed';
+                        break;
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        break;
+                }
+                
+                contractsHTML += `
+                    <div class="contract-item" data-id="${contract.id}">
+                        <div class="contract-header">
+                            <div class="merchant-name">${contract.merchantName}</div>
+                            <div class="status-badge ${statusClass}">${contract.statusText}</div>
+                        </div>
+                        <div class="contract-details">
+                            <div class="detail-row">
+                                <div class="detail-label">总金额</div>
+                                <div class="detail-value amount">¥${contract.totalAmount.toLocaleString('zh-CN')}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">进度</div>
+                                <div class="detail-value">${contract.progress}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">日期</div>
+                                <div class="detail-value date">${contract.date}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">合同编号</div>
+                                <div class="detail-value contract-number">${contract.contractNumber}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            contractListElement.innerHTML = contractsHTML;
+            
+            // 为每个合同项添加点击事件
+            document.querySelectorAll('.contract-item').forEach(item => {
+                item.addEventListener('click', function() {
+                        const contractId = this.getAttribute('data-id');
+                        const contract = contracts.find(c => c.id == contractId);
+                        if (contract) {
+							location.assign('hetong_detail.html');
+                            // alert(`点击了合同: ${contract.merchantName}\n合同编号: ${contract.contractNumber}\n您可以根据需要在这里跳转到合同详情页面。`);
+                        }
+                    });
+            });
+        }
+
+        // 页面加载完成后渲染合同列表
+        document.addEventListener('DOMContentLoaded', renderContractList);
+        
+        // 处理返回按钮点击
+        document.querySelector('.back-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            // 在实际应用中，这里可以跳转到上一页或指定页面
+            // 这里使用浏览器历史记录返回
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                alert('返回首页或指定页面');
+            }
+        });
+    </script>
+</body>
+</html>

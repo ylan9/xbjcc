@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<title>通知消息</title>
+		<style>
+			html,
+			body {
+				
+			}
+			
+			*{
+				margin: 0px;
+				padding: 0px;
+				font-size: 12px;
+			}
+			.item{
+				border: 1px solid #bdd9fd;
+				border-radius: 1rem;
+				margin-bottom: 12px;
+			}
+			.btn{
+				flex:1;
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				justify-content: center;
+				margin: 0.2rem;
+				background-color: antiquewhite;
+				padding: 0.4rem;
+				border-radius: 1rem;
+				font-size: 14px;
+				height:3rem;
+			}
+		</style>
+	</head>
+
+	<body >
+		<div style="position: fixed;top:0px;left:0px;width: 100%;height: 6rem;">
+			<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 0 12px;margin-top: 12px;">
+				<span style="font-size: 20px;">通知消息</span>
+				<div style="flex:1;"></div>
+				<span style="position: relative;">
+					<svg t="1773059674752" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+					p-id="2813" width="28" height="28">
+						<path d="M512 212l48.8 12c101.6 24.8 176 117.6 176 220.8v254.4l18.4 18.4 24.8 25.6h-536l24.8-25.6 18.4-18.4V444.8c0-103.2 73.6-196.8 176-220.8l48.8-12M512 64c-36.8 0-64 30.4-64 68v30.4C320.8 192 223.2 307.2 223.2 444.8v228.8L136 763.2v44.8h752v-44.8l-87.2-89.6V444.8c0-137.6-97.6-252.8-224.8-283.2v-28.8c0-32-17.6-60.8-48-67.2-5.6-1.6-11.2-1.6-16-1.6z m88 808H424c0 49.6 38.4 88 88 88s88-38.4 88-88z" p-id="2814" fill="#515151"></path></svg>
+					<span style="display:flex;height: 1.4rem;width: 1.4rem;align-items: center;
+					position: absolute;right: -0.2rem;top:-0.3rem;
+					justify-content: center;background-color: #f00;color:#fff;border-radius: 0.7rem;">1</span>
+				</span>
+			</div>
+			
+			<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;box-sizing: border-box;padding: 1rem;">
+				
+				<div class="btn" style="background-color: #155dfd;">
+					
+					<span style="margin-left: 6px;font-size: 14px;color: #fff;">全部(5)</span>
+				</div>
+				<div class="btn" style="background-color: #f3f4f6;">
+					<span style="margin-left: 6px;font-size: 14px;">未读(1)</span>
+				</div>
+			</div>
+		</div>
+		
+		<div style="margin-top: 9rem;box-sizing: border-box;padding: 1rem;">
+			
+			<div class="item">
+				<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;
+				border-bottom: 1px solid #efefef;
+				box-sizing: border-box;padding: 1rem;">
+					<span style="display: flex;align-items: center;justify-content: center;background-color: #dbecff;height: 2.6rem;width: 2.6rem;border-radius:1.3rem;">
+						<svg t="1773059895438" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+						 p-id="3942" width="18" height="18"><path d="M85.376 170.709333h109.184c27.136 0 56.362667 23.338667 62.250667 49.664l86.869333 388.565334c14.634667 65.536 78.165333 116.437333 145.664 116.437333h272.341333c66.816 0 131.2-51.114667 146.176-115.84l70.272-303.488c16.810667-72.576-33.408-135.04-108.16-135.04h-272.213333a42.666667 42.666667 0 0 0 0 85.333333h272.213333c20.053333 0 29.44 11.605333 25.045334 30.464l-70.272 303.488c-6.058667 26.026667-35.925333 49.706667-63.061334 49.706667H489.301333c-27.52 0-56.448-23.125333-62.378666-49.664L340.096 201.770667C325.461333 136.448 261.589333 85.376 194.56 85.376H85.333333a42.666667 42.666667 0 1 0 0 85.333333z" p-id="3943" fill="#407cef"></path><path d="M405.376 874.709333m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" p-id="3944" fill="#407cef"></path>
+						<path d="M789.376 874.709333m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" p-id="3945" fill="#407cef"></path></svg>
+					</span>
+					<span style="margin-left: 12px;font-size:16px;">新订单通知</span>
+					<span style="height: 8px;width: 8px;background-color: #f00;margin-left: 6px;border-radius: 4px;"></span>
+					<span style="flex:1;"></span>
+					<span>2分钟前</span>
+				</div>
+				
+				<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 1rem;">
+					<span style="display: flex;align-items: center;justify-content: center;background-color: #dbecff;height: 2.6rem;width: 2.6rem;border-radius:1.3rem;">客</span>
+					<span style="margin-left: 12px;font-size:16px;">张先生</span>
+					<span style="margin-left: 12px;font-size:14px;color:#888;">139****6666</span>
+				</div>
+				<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 1rem;">
+					<svg t="1772983106428" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="14221" width="20" height="20" style="color:#ccc"><path d="M731.546 588.952C782.032 501.857 806 432.632 806 384c0-162.372-131.628-294-294-294S218 221.628 218 384c0 48.633 23.968 117.857 74.454 204.952C341.914 674.28 415.131 773.963 512 887.432c96.869-113.469 170.085-213.153 219.546-298.48zM549.64 981.52a50 50 0 0 1-4.727 4.727c-20.788 18.177-52.375 16.06-70.553-4.727C243.453 717.45 128 518.277 128 384 128 171.923 299.923 0 512 0s384 171.923 384 384c0 134.277-115.453 333.45-346.36 597.519zM512 544c88.366 0 160-71.634 160-160s-71.634-160-160-160-160 71.634-160 160 71.634 160 160 160z m0-90c-38.66 0-70-31.34-70-70s31.34-70 70-70 70 31.34 70 70-31.34 70-70 70z" p-id="14222"></path></svg>
+					<span style="margin-left: 12px;font-size: 14px;color: #888;">建材市场A区18-20 门店</span>
+				</div>
+				<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;box-sizing: border-box;padding: 1rem;">
+					<div class="btn" style="background-color: #f3f4f6;">
+						<svg t="1773060114872" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+						xmlns="http://www.w3.org/2000/svg" p-id="5557" width="20" height="20"><path d="M910.336 186.368l-72.704-72.704L512 439.808 186.368 113.664 113.664 186.368 439.808 512l-326.144 325.632 72.704 72.704L512 584.192l325.632 326.144 72.704-72.704L584.192 512l326.144-325.632z" 
+						fill="#515151" p-id="5558"></path></svg>
+						<span style="margin-left: 6px;font-size: 14px;">拒绝</span>
+					</div>
+					<div class="btn" style="background-color: #155dfd;">
+						<svg t="1773060176474" class="icon" viewBox="0 0 1024 1024" version="1.1"
+						 xmlns="http://www.w3.org/2000/svg" p-id="6758" width="26" height="26"><path d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z" p-id="6759" fill="#ffffff"></path>
+						</svg>
+						<a href="create_order.html" style="text-decoration: none;">
+							<span style="margin-left: 6px;font-size: 14px;color: #fff;">创建订单</span>
+						</a>
+					</div>
+				</div>
+			</div>
+			
+			<div class="item">
+				<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;
+				border-bottom: 1px solid #efefef;
+				box-sizing: border-box;padding: 1rem;">
+					<span style="display: flex;align-items: center;justify-content: center;background-color: #dbecff;height: 2.6rem;width: 2.6rem;border-radius:1.3rem;">
+						<svg t="1773059895438" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+						 p-id="3942" width="18" height="18"><path d="M85.376 170.709333h109.184c27.136 0 56.362667 23.338667 62.250667 49.664l86.869333 388.565334c14.634667 65.536 78.165333 116.437333 145.664 116.437333h272.341333c66.816 0 131.2-51.114667 146.176-115.84l70.272-303.488c16.810667-72.576-33.408-135.04-108.16-135.04h-272.213333a42.666667 42.666667 0 0 0 0 85.333333h272.213333c20.053333 0 29.44 11.605333 25.045334 30.464l-70.272 303.488c-6.058667 26.026667-35.925333 49.706667-63.061334 49.706667H489.301333c-27.52 0-56.448-23.125333-62.378666-49.664L340.096 201.770667C325.461333 136.448 261.589333 85.376 194.56 85.376H85.333333a42.666667 42.666667 0 1 0 0 85.333333z" p-id="3943" fill="#407cef"></path><path d="M405.376 874.709333m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" p-id="3944" fill="#407cef"></path>
+						<path d="M789.376 874.709333m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" p-id="3945" fill="#407cef"></path></svg>
+					</span>
+					<span style="margin-left: 12px;font-size:16px;">新订单通知</span>
+				
+					<span style="flex:1;"></span>
+					<span>30分钟前</span>
+				</div>
+				
+				<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 1rem;">
+					<span style="display: flex;align-items: center;justify-content: center;background-color: #dbecff;height: 2.6rem;width: 2.6rem;border-radius:1.3rem;">客</span>
+					<span style="margin-left: 12px;font-size:16px;">张先生</span>
+					<span style="margin-left: 12px;font-size:14px;color:#888;">139****6666</span>
+				</div>
+				<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 1rem;">
+					<svg t="1772983106428" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="14221" width="20" height="20" style="color:#ccc"><path d="M731.546 588.952C782.032 501.857 806 432.632 806 384c0-162.372-131.628-294-294-294S218 221.628 218 384c0 48.633 23.968 117.857 74.454 204.952C341.914 674.28 415.131 773.963 512 887.432c96.869-113.469 170.085-213.153 219.546-298.48zM549.64 981.52a50 50 0 0 1-4.727 4.727c-20.788 18.177-52.375 16.06-70.553-4.727C243.453 717.45 128 518.277 128 384 128 171.923 299.923 0 512 0s384 171.923 384 384c0 134.277-115.453 333.45-346.36 597.519zM512 544c88.366 0 160-71.634 160-160s-71.634-160-160-160-160 71.634-160 160 71.634 160 160 160z m0-90c-38.66 0-70-31.34-70-70s31.34-70 70-70 70 31.34 70 70-31.34 70-70 70z" p-id="14222"></path></svg>
+					<span style="margin-left: 12px;font-size: 14px;color: #888;">建材市场A区18-20 门店</span>
+				</div>
+				<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;box-sizing: border-box;padding: 1rem;">
+					<div class="btn" style="background-color: #f0fdf4;">
+						<svg t="1773060176474" class="icon" viewBox="0 0 1024 1024" version="1.1"
+						 xmlns="http://www.w3.org/2000/svg" p-id="6758" width="20" height="20" style="color: #009918;"><path d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z" p-id="6759" fill="#2db158"></path>
+						</svg>
+						<span style="margin-left: 6px;font-size: 14px;color: #009918;">已创建订单</span>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+		
+	</body>
+
+</html>

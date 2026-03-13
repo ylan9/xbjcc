@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<title>商家详情</title>
+		<style>
+			html,
+			body {
+				
+			}
+			
+			.title {
+				margin: 20px 15px 10px;
+				color: #6d6d72;
+				font-size: 15px;
+				padding-bottom: 51px;
+			}
+			*{
+				margin: 0px;
+				padding: 0px;
+			}
+			.head-div{
+				height:12rem;
+				width:100%;
+				background: #fff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				background-image: url(images/mch.jpeg);
+				background-size: 100% 100%;
+			}
+			.logo{
+				width: 3.4rem;
+				height: 3.4rem;
+				background-color: #000;
+				border-radius: 1rem;
+			}
+			.huanying{
+				font-size: 14px;
+				margin-top: 0.5rem;
+				color: #333;
+			}
+			.form-div{
+				margin: 1rem;
+				font-size: 14px;;
+			}
+			.form-item{
+				margin-top: 1rem;
+			}
+			.item-input{
+				background-color: #f9fafb;
+				display: flex;
+				align-items: center;
+				justify-content: left;
+				flex-direction: row;
+				box-sizing: border-box;
+				padding: 0.2rem 1rem;
+				border-radius: 0.6rem;
+				height: 3rem;
+			}
+			.item-icon{
+				width: 1.2rem;
+				height: 1.2rem;
+				background-color: black;
+			}
+			.item-input input{
+				height:2rem;
+				flex:1;
+				border: 0px;
+				margin-left: 1rem;
+				background-color: #efefef;
+				outline: none;
+				
+			}
+			.miaoshu{
+				width: 100%;
+				min-height:3rem;
+				background: #eff6ff;
+				margin-top: 4rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #fff;
+				border-radius: 0.6rem;
+				padding: 1rem ;
+				box-sizing: border-box;
+				border: 1px solid #dbeafe;
+				color:#666;
+				font-size: 12px;
+				
+			}
+			.btn-login{
+				width: 100%;
+				height:3rem;
+				background: #089d13;
+				margin-top: 2rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 14px;
+				color: #fff;
+				border-radius: 0.6rem;
+			}
+			.btn-jujue{
+				background: #fff;
+				margin-top: 1rem;
+				color: #333;
+				border: 1px solid #ccc;
+			}
+			.div-foot{
+				position:fixed;
+				width: 100%;
+				bottom: 0px;
+				min-height: 5rem;
+				box-sizing: border-box;
+			}
+			.service-label{
+				font-size: 12px;
+				margin-right: 6px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+			
+				padding: 0.2rem 0.4rem;
+				background-color: #089d13;
+				border-radius: 2px;
+			}
+		</style>
+	</head>
+
+	<body >
+		<div class="head-div">
+			<div style="position: fixed;top:0.3rem;display: flex;flex-direction: row;width: 100%;
+			box-sizing: border-box;padding: 0 1rem;">
+				<span style="" onclick="history.back();">
+					<svg t="1772982172260" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" 
+					p-id="10926" style="height:2rem;width:2rem;background-color: #fff;border-radius: 50%;"><path d="M512 33.28C250.7776 33.28 39.0144 245.0432 39.0144 506.2656c0 261.2224 211.7632 472.9856 472.9856 472.9856 261.2224 0 472.9856-211.7632 472.9856-472.9856C984.9856 245.0432 773.2224 33.28 512 33.28zM382.0416 515.392l254.6176 254.6176c5.44 5.44 5.44 14.272 0 19.712a13.87648 13.87648 0 0 1-9.856 4.0832c-3.5712 0-7.1296-1.3568-9.856-4.0832L362.3296 535.104c-7.424-7.4112-11.5072-17.2928-11.5072-27.7888 0-10.496 4.0832-20.3648 11.5072-27.7888l256.7168-256.7168c5.44-5.44 14.272-5.44 19.712 0s5.44 14.272 0 19.712L382.0416 499.2384c-2.1504 2.1632-3.3408 5.0304-3.3408 8.0768s1.1776 5.9136 3.3408 8.0768z" fill="#040000" p-id="10927"></path></svg>					
+				</span>
+				<div style="flex:1;"></div>
+				<div style="font-size: 12px;color:#fff;background-color: #155dfc;border-radius: 0.6rem;
+				height: 1.4rem;display: flex;align-content: center;justify-content: center;padding: 0 1rem;line-height: 1.4rem;">品牌商家</div>
+			</div>
+			
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;margin: 1rem;">
+			<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;">
+				<span style="font-size: 24px;">鸿运建材装饰城</span>
+				<span style="flex:1"></span>
+				<span style="display: flex;align-items: center;justify-content: center;width: 2.4rem;height:2.4rem;
+				border-radius: 1.5rem;background-color: #eff6ff;">
+					<svg t="1772982839110" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" 
+					p-id="12014" width="60%"><path d="M217.856 94.677333c-36.608 14.762667-60.928 38.485333-96.597333 83.2-88.618667 111.232-9.386667 332.8 194.730666 535.210667l10.581334 10.368c192 184.576 434.986667 264.533333 527.701333 184.064l3.029333-2.816-1.450666 1.194667a249.301333 249.301333 0 0 0 64.042666-77.994667c33.152-64 24.149333-130.858667-41.173333-182.954667-94.037333-75.008-157.184-77.568-219.434667-20.48l-6.997333 6.570667-18.005333 17.834667c-7.808-1.621333-19.882667-7.338667-34.730667-16.896-29.610667-19.114667-66.517333-50.901333-108.586667-92.586667-41.941333-41.642667-74.069333-78.208-93.312-107.605333l-3.882666-6.101334a120.448 120.448 0 0 1-12.245334-24.832l-0.938666-3.413333 18.133333-17.92 6.613333-6.954667c57.472-61.738667 54.912-124.373333-20.650666-217.642666-51.328-63.36-109.653333-83.328-166.826667-60.245334z m99.925333 113.493334l11.221334 14.08c37.546667 48.682667 37.888 64.853333 16.384 89.258666l-8.32 8.874667-21.12 20.821333c-45.482667 45.056-25.258667 102.314667 41.856 181.205334l14.08 16.085333 15.232 16.682667 8.106666 8.533333 16.981334 17.621333 18.176 18.261334 9.258666 9.130666 18.090667 17.450667 17.408 16.298667c5.717333 5.205333 11.306667 10.24 16.810667 15.104l16.213333 13.909333c79.616 66.56 137.216 86.570667 182.698667 41.685333l21.034666-20.992 5.546667-5.248c24.277333-22.186667 39.296-25.301333 80.725333 3.968l12.586667 9.258667 14.250667 11.093333c31.232 24.917333 34.261333 47.573333 18.602666 77.781334a165.845333 165.845333 0 0 1-26.88 36.608l-7.253333 7.338666-5.546667 5.12-5.333333 4.650667c-14.421333 14.293333-69.888 15.658667-141.184-7.722667-90.709333-29.781333-189.994667-92.074667-280.746667-182.101333-177.109333-175.658667-241.408-355.413333-188.16-422.272 26.453333-33.194667 43.648-49.92 61.653334-57.173333 19.285333-7.808 38.570667-1.194667 67.626666 34.688z" fill="#1296db" p-id="12015"></path></svg>
+				</span>
+			</div>
+			
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 8px;">
+				<span style="display: flex;flex-direction: row;align-items: center;">
+					<svg t="1772983023345" class="icon" viewBox="0 0 1024 1024" 
+					version="1.1" xmlns="http://www.w3.org/2000/svg" 
+					p-id="13089" width="20" height="20"><path d="M313.991837 914.285714c-20.37551 0-40.228571-6.269388-56.946939-18.808163-30.302041-21.942857-44.930612-58.514286-38.661225-95.085714l24.032654-141.061225c3.134694-18.285714-3.134694-36.571429-16.195919-49.110204L123.297959 509.910204c-26.644898-26.122449-36.04898-64.261224-24.555102-99.787755 11.493878-35.526531 41.795918-61.126531 78.889796-66.35102l141.583674-20.375511c18.285714-2.612245 33.959184-14.106122 41.795918-30.30204l63.216326-128.522449C440.946939 130.612245 474.383673 109.714286 512 109.714286s71.053061 20.897959 87.24898 54.334694L662.987755 292.571429c8.359184 16.195918 24.032653 27.689796 41.795918 30.30204l141.583674 20.375511c37.093878 5.22449 67.395918 30.82449 78.889796 66.35102 11.493878 35.526531 2.089796 73.665306-24.555102 99.787755l-102.4 99.787755c-13.061224 12.538776-19.330612 31.346939-16.195919 49.110204l24.032654 141.061225c6.269388 37.093878-8.359184 73.142857-38.661225 95.085714-30.302041 21.942857-69.485714 24.555102-102.4 7.314286L538.122449 836.440816c-16.195918-8.359184-35.526531-8.359184-51.722449 0l-126.955102 66.87347c-14.628571 7.314286-30.302041 10.971429-45.453061 10.971428z m162.481632-96.653061z" fill="#F2CB51" p-id="13090"></path></svg>
+					<span>4.9</span>
+				</span>
+				<span style="margin-left: 12px;font-size: 14px;color: #888;">已服务 1826位客户</span>
+			</div>
+			
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 8px;">
+				<svg t="1772983106428" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+				xmlns="http://www.w3.org/2000/svg" p-id="14221" width="20" height="20" style="color:#ccc"><path d="M731.546 588.952C782.032 501.857 806 432.632 806 384c0-162.372-131.628-294-294-294S218 221.628 218 384c0 48.633 23.968 117.857 74.454 204.952C341.914 674.28 415.131 773.963 512 887.432c96.869-113.469 170.085-213.153 219.546-298.48zM549.64 981.52a50 50 0 0 1-4.727 4.727c-20.788 18.177-52.375 16.06-70.553-4.727C243.453 717.45 128 518.277 128 384 128 171.923 299.923 0 512 0s384 171.923 384 384c0 134.277-115.453 333.45-346.36 597.519zM512 544c88.366 0 160-71.634 160-160s-71.634-160-160-160-160 71.634-160 160 71.634 160 160 160z m0-90c-38.66 0-70-31.34-70-70s31.34-70 70-70 70 31.34 70 70-31.34 70-70 70z" p-id="14222"></path></svg>
+				<span style="margin-left: 12px;font-size: 14px;color: #888;">建材市场A区18-20 距您2.8KM</span>
+			</div>
+			
+			<div style="margin-top: 12px;">
+				<span class="service-label" style="background-color: #eff6ff;color: #155dfc;">正品保障</span>
+				<span class="service-label" style="background-color: #f0fdf4;color: #00a63e;">送货上门</span>
+				<span class="service-label" style="background-color: #fff7ed;color: #f54a00;">专业安装</span>
+			</div>
+		</div>
+		
+		<hr>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;margin: 1rem;">
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 8px;">
+				<svg t="1772983305465" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+				xmlns="http://www.w3.org/2000/svg" p-id="15248" width="20" height="20"><path d="M514.090667 1024C230.613333 1024 0 794.368 0 512S230.613333 0 514.090667 0a50.346667 50.346667 0 0 1 50.432 50.176c0 27.776-22.613333 50.261333-50.432 50.261333-227.84 0-413.269333 184.661333-413.269334 411.562667 0 226.901333 185.386667 411.477333 413.269334 411.477333 131.2 0 251.733333-59.946667 330.666666-164.522666 16.64-22.186667 48.213333-26.794667 70.570667-10.026667 22.272 16.64 26.794667 48.085333 10.069333 70.229333-98.133333 130.261333-248.021333 204.842667-411.306666 204.842667z m443.605333-341.76c-4.266667 0-8.704-0.554667-13.056-1.792a50.090667 50.090667 0 0 1-35.626667-61.482667A412.8 412.8 0 0 0 923.136 512a410.197333 410.197333 0 0 0-258.005333-381.610667 50.218667 50.218667 0 1 1 37.973333-93.098666C897.962667 116.138667 1024 302.506667 1024 512c0 44.928-5.888 89.685333-17.578667 132.949333-6.058667 22.485333-26.453333 37.248-48.725333 37.248z m-250.026667-63.402667h-197.248a50.346667 50.346667 0 0 1-50.432-50.218666V294.101333c0-27.733333 22.613333-50.218667 50.432-50.218666 27.818667 0 50.346667 22.485333 50.346667 50.218666v224.341334h146.858667a50.346667 50.346667 0 0 1 50.432 50.218666c0 27.776-22.613333 50.176-50.432 50.176z" fill="#1A76DE" p-id="15249"></path></svg>
+				<span style="margin-left: 12px;">营业时间</span>
+			</div>
+			
+			<div style="background-color: #eef2ff;min-height: 6rem;border-radius: 1rem;margin-top: 12px;color:#888;font-size: 12px;">
+				<div style="display: flex;flex-direction: row;height: 3.4rem;box-sizing: border-box;padding: 0 1rem;align-items: center;">
+					<div style="flex:1;">
+						<div>周一至周六</div>
+						<div style="margin-top: 0.2rem;color:#333;">08:00 - 19:00</div>
+					</div>
+					<div style="flex:1;">
+						<div>周日</div>
+						<div style="margin-top: 0.2rem;color:#333;">09:00 - 18:00</div>
+					</div>
+				</div>
+				<hr style="border-top: 0;border-bottom: 1px solid #ccc;">
+				<div style="display: flex;flex-direction: row;align-items: center;height: 2.6rem;box-sizing: border-box;padding: 0 1rem;">
+					<span style="flex:1;">当前状态</span>
+					<span class="service-label" style="background-color: #f0fdf4;color: #00a63e;">营业中</span>
+				</div>
+			</div>
+			
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;margin: 1rem;">
+			<div style="display: flex;flex-direction: row;margin-bottom: 12px;">
+				<span style="flex:1;">商品分类</span>
+				<span>共575种商品</span>
+			</div>
+			
+			<div style="min-height: 6rem;border-radius: 1rem;font-size: 12px;color: #fff;">
+				<div style="display: flex;flex-direction: row;">
+					<div style="flex:1;background-color: #00a63e;height: 6rem;display: flex;
+					flex-direction: column;align-items: center;border-radius: 1rem;margin-right: 6px;
+					background-image: url(images/czdb.jpg);background-size: cover;">
+						
+						<div style="flex:1;"></div>
+						<div>瓷砖种类</div>
+						<div style="margin-bottom: 1rem;">52种</div>
+					</div>
+					<div  style="flex:1;background-color: #00a63e;height: 6rem;display: flex;
+					flex-direction: column;align-items: center;border-radius: 1rem;margin-left: 6px;
+					background-image: url(images/tlyq.jpg);background-size: cover;">
+						<div style="flex:1;"></div>
+						<div>涂料油漆</div>
+						<div style="margin-bottom: 1rem;">23种类</div>
+					</div>
+				</div>
+				<div style="display: flex;flex-direction: row;margin-top: 12px;">
+					<div style="flex:1;background-color: #00a63e;height: 6rem;display: flex;
+					flex-direction: column;align-items: center;border-radius: 1rem;margin-right: 6px;
+					background-image: url(images/wjgj.jpg);background-size: cover;">
+						<div style="flex:1;"></div>
+						<div>五金工具</div>
+						<div style="margin-bottom: 1rem;">20种</div>
+					</div>
+					<div style="flex:1;background-color: #00a63e;height: 6rem;display: flex;
+					flex-direction: column;align-items: center;border-radius: 1rem;margin-left: 6px;
+					background-image: url(images/sdcl.jpg);background-size: cover;">
+						<div style="flex:1;"></div>
+						<div>水电材料</div>
+						<div style="margin-bottom: 1rem;">122种</div>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;margin: 1rem;">
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 8px;">
+				<svg t="1772983816539" class="icon" viewBox="0 0 1024 1024" 
+				version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16512" width="24" height="24"><path d="M752.260016 475.344149c14.904455 12.93766 33.373085 21.877263 53.559846 25.311479l0 328.646042c0 14.845103-11.938913 26.812669-26.751271 26.812669L243.647159 856.114338c-14.812357 0-26.841322-11.967566-26.841322-26.812669L216.805838 500.778424c20.282952-3.15383 38.685068-11.683087 53.655014-24.246217l0 174.900426 481.796094 0L752.256946 475.344149 752.260016 475.344149zM794.847973 222.727711c3.845585 0 7.500834 0.809435 10.971889 2.092661l0-30.15581c0-14.813381-11.938913-26.779923-26.751271-26.779923L243.647159 167.884638c-14.812357 0-26.841322 11.966543-26.841322 26.779923l0 30.496571c3.844561-1.467421 8.03193-2.434445 12.279674-2.434445L794.847973 222.726687 794.847973 222.727711zM794.847973 254.914784l-42.592051 0L270.460852 254.914784l-41.37534 0L121.619942 370.317117c0 43.090401 34.968419 78.06189 78.028121 78.06189 8.969279 0 17.502629-1.563612 25.562189-4.314259 0.251733-0.155543 0.62524-0.283456 0.87595-0.407276 2.529613-0.87595 4.939499-1.845021 7.217379-2.968611 0.280386-0.122797 0.657986-0.313132 0.971118-0.49835 2.434445-1.220804 4.843308-2.499937 7.126304-3.939729 0.091074-0.061398 0.24764-0.155543 0.308015-0.217964 9.940396-6.377244 18.313088-14.936177 24.563442-24.936949 0 0 0.062422-0.156566 0.062422-0.24764 1.497097-2.442632 2.874467-5.066389 4.124947-7.718799l0-0.032746c4.687766-9.939373 7.311523-21.063735 7.311523-32.780591 0 43.090401 34.996049 78.06189 78.06189 78.06189 43.089377 0 78.060867-34.972513 78.060867-78.06189 0 43.090401 34.968419 78.06189 78.119195 78.06189 43.094494 0 78.06189-34.972513 78.06189-78.06189 0 43.090401 34.905998 78.06189 78.123288 78.06189 42.998303 0 77.995375-34.972513 77.995375-78.06189 0 13.780865 3.626597 26.718525 9.844206 37.998429 0.344854 0.49835 0.62524 0.998747 0.966001 1.50119 1.189082 1.937119 2.37714 3.874237 3.721765 5.744841 0.344854 0.50142 0.843204 1.159406 1.345648 1.814322 1.311879 1.656733 2.684132 3.437286 4.185322 5.033643 0.435928 0.531096 0.843204 0.966001 1.25048 1.467421 1.812275 1.969864 3.77907 3.751441 5.810333 5.470595 0.062422 0.090051 0.12689 0.217964 0.251733 0.25071 6.875594 5.872754 14.718213 10.499122 23.312962 13.748119 0 0 0.217964 0.032746 0.280386 0.122797 2.874467 1.031493 5.65479 1.940189 8.656147 2.62785l0 0c5.966898 1.467421 12.124132 2.281973 18.403139 2.281973 43.154869 0 78.156034-34.972513 78.156034-78.06189L794.847973 254.914784 794.847973 254.914784zM794.847973 254.914784" fill="#0088FF" p-id="16513"></path></svg>
+				<span style="margin-left: 12px;color:#333;">商家服务</span>
+			</div>
+			
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 0.4rem;">
+				<span style="display: flex;align-items: center;justify-content: center;height:1.2rem;width: 1.2rem;
+				background-color: #dbfce7;border-radius: 0.6rem;">
+					<svg t="1772983875617" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="17579" width="60%"><path d="M927.97968 108.360629a50.575037 50.575037 0 0 0-69.085501 18.517689l-391.898737 678.933747-316.000056-182.409708A50.575037 50.575037 0 0 0 100.427574 711.005546l359.812488 207.690002a50.553362 50.553362 0 0 0 69.078276-18.517689L946.504593 177.44613a50.575037 50.575037 0 0 0-18.524913-69.085501z" fill="#089d13" p-id="17580"></path></svg>
+				</span>
+				<span style="margin-left: 1rem;font-size: 12px;color:#333;">质量保证 假一赔十</span>
+			</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 0.4rem;">
+				<span style="display: flex;align-items: center;justify-content: center;height:1.2rem;width: 1.2rem;
+				background-color: #dbfce7;border-radius: 0.6rem;">
+					<svg t="1772983875617" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="17579" width="60%"><path d="M927.97968 108.360629a50.575037 50.575037 0 0 0-69.085501 18.517689l-391.898737 678.933747-316.000056-182.409708A50.575037 50.575037 0 0 0 100.427574 711.005546l359.812488 207.690002a50.553362 50.553362 0 0 0 69.078276-18.517689L946.504593 177.44613a50.575037 50.575037 0 0 0-18.524913-69.085501z" fill="#089d13" p-id="17580"></path></svg>
+				</span>
+				<span style="margin-left: 1rem;font-size: 12px;color:#333;">送货上门 全城配送</span>
+			</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 0.4rem;">
+				<span style="display: flex;align-items: center;justify-content: center;height:1.2rem;width: 1.2rem;
+				background-color: #dbfce7;border-radius: 0.6rem;">
+					<svg t="1772983875617" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="17579" width="60%"><path d="M927.97968 108.360629a50.575037 50.575037 0 0 0-69.085501 18.517689l-391.898737 678.933747-316.000056-182.409708A50.575037 50.575037 0 0 0 100.427574 711.005546l359.812488 207.690002a50.553362 50.553362 0 0 0 69.078276-18.517689L946.504593 177.44613a50.575037 50.575037 0 0 0-18.524913-69.085501z" fill="#089d13" p-id="17580"></path></svg>
+				</span>
+				<span style="margin-left: 1rem;font-size: 12px;color:#333;">专业安装 售后无忧</span>
+			</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 0.4rem;">
+				<span style="display: flex;align-items: center;justify-content: center;height:1.2rem;width: 1.2rem;
+				background-color: #dbfce7;border-radius: 0.6rem;">
+					<svg t="1772983875617" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+					xmlns="http://www.w3.org/2000/svg" p-id="17579" width="60%"><path d="M927.97968 108.360629a50.575037 50.575037 0 0 0-69.085501 18.517689l-391.898737 678.933747-316.000056-182.409708A50.575037 50.575037 0 0 0 100.427574 711.005546l359.812488 207.690002a50.553362 50.553362 0 0 0 69.078276-18.517689L946.504593 177.44613a50.575037 50.575037 0 0 0-18.524913-69.085501z" fill="#089d13" p-id="17580"></path></svg>
+				</span>
+				<span style="margin-left: 1rem;font-size: 12px;color:#333;">价格透明 明码标价</span>
+			</div>
+			
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;background-color: #fff;margin: 1rem;">
+			<div style="display: flex;flex-direction: row;">
+				<span style="flex:1;">商家介绍</span>
+			</div>
+			
+			<div style="background-color: #f9fafb;min-height: 6rem;border-radius: 1rem;margin-top: 12px;
+			border: 1px solid #f3f4f6;box-sizing: border-box;padding: 1rem;font-size: 14px;color: #444;">
+				鸿运建材装饰成立于2024年，是本地知名的建材供应商。经营各类优质建材产品，包括瓷砖、地板、涂料、五金、水电材料等。我们秉承质量第一服务至上的
+			</div>
+			
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;min-height: 10rem;background-color: #fff;margin: 1rem;margin-bottom: 5rem;">
+			<div style="display: flex;flex-direction: row;">
+				<span style="flex:1;">联系方式</span>
+			</div>
+			
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 1rem;">
+				<span style="flex:1;font-size: 14px;color: #888;">联系电话</span>
+				<span style="font-size: 14px;">400-888-6622</span>
+			</div>
+			<hr style="margin-top: 0.4rem;border-top: 0px;border-color: #f9fafb;">
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 1rem;">
+				<span style="flex:1;font-size: 14px;color: #888;">商家地址</span>
+				<span style="font-size: 14px;">建材市场A区18-20号</span>
+			</div>
+			<hr style="margin-top: 0.4rem;border-top: 0px;border-color: #f9fafb;">
+			<div style="display: flex;flex-direction: row;align-items: center;margin-top: 1rem;">
+				<span style="flex:1;font-size: 14px;color: #888;">营业执照</span>
+				<span style="color: green;font-size: 14px;">已认证</span>
+			</div>
+		
+		</div>
+		
+		<div style="position: fixed;width: 100%;bottom: 0px;display: flex;align-items: center;justify-content: center;">
+			<a style="height:3rem;width: 100%;background-color: #4843f8;box-sizing:border-box;margin: 0.6rem 1rem;border-radius: 0.6rem;
+			display: flex;align-items: center;justify-content: center;color: #fff;
+			" href="place_success.html">
+			<div style="height:3rem;width: 100%;background-color: #4843f8;box-sizing:border-box;margin: 0.6rem 1rem;border-radius: 0.6rem;
+			display: flex;align-items: center;justify-content: center;color: #fff;
+			">为我下单</div></a>
+		</div>
+		<script type="text/javascript">
+			
+		</script>
+	</body>
+
+</html>

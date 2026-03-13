@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>一对一装修管家服务</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px 80px;
+        }
+        
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 20px 30px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header h1 i {
+            margin-right: 12px;
+            color: #ff9800;
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .header .tag {
+            display: inline-block;
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+        
+        /* 服务介绍 */
+        .section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #4a6491;
+        }
+        
+        .service-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .intro-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .intro-item i {
+            background-color: #f0f7ff;
+            color: #4a6491;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .intro-text h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .intro-text p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 服务流程 */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .process-step {
+            width: 48%;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px 10px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .step-title {
+            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .step-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        /* 管家展示 */
+        .butler-list {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+        
+        .butler-item {
+            min-width: 200px;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+        }
+        
+        .butler-img {
+            width: 100%;
+            height: 140px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .butler-info {
+            padding: 15px;
+        }
+        
+        .butler-name {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .butler-title {
+            color: #4a6491;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .butler-exp {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .butler-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #888;
+        }
+        
+        /* 服务套餐 */
+        .plans {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .plan-item {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .plan-item:hover, .plan-item.selected {
+            border-color: #4a6491;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 100, 145, 0.15);
+        }
+        
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .plan-name {
+            font-size: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .plan-tag {
+            background-color: #ff9800;
+            color: white;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .plan-price {
+            font-size: 28px;
+            color: #4a6491;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .plan-period {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .plan-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li i {
+            color: #4CAF50;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        .select-plan-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .select-plan-btn:hover {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            transform: translateY(-2px);
+        }
+        
+        /* 购买弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            display: none;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            color: #2c3e50;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #888;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .purchase-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .success-message i {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h3 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        /* 底部 */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cart-summary {
+            flex: 1;
+        }
+        
+        .cart-title {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .cart-price {
+            font-size: 22px;
+            color: #4a6491;
+            font-weight: bold;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* 响应式调整 */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+            }
+            
+            .process-steps {
+                flex-wrap: nowrap;
+            }
+            
+            .process-step {
+                width: 23%;
+            }
+            
+            .plans {
+                flex-direction: row;
+            }
+            
+            .plan-item {
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+        }
+        
+        /* 滚动条样式 */
+        .butler-list::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .butler-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .butler-list::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1><i class="fas fa-user-tie"></i> 一对一装修管家</h1>
+            <p class="subtitle">专业建议 · 全程服务 · 品质保障</p>
+            <div class="tag">全程一对一专属服务</div>
+        </div>
+        
+        <!-- 服务介绍 -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 服务介绍</h2>
+            <div class="service-intro">
+                <div class="intro-item">
+                    <i class="fas fa-user-check"></i>
+                    <div class="intro-text">
+                        <h4>专属管家一对一</h4>
+                        <p>每位客户配备一名专属装修管家，全程跟踪服务，从设计到入住一站式解决。</p>
+                    </div>
+                </div>
+                <div class="intro-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <div class="intro-text">
+                        <h4>专业设计与规划</h4>
+                        <p>根据您的需求和预算，提供专业的设计方案和施工规划，避免装修陷阱。</p>
+                    </div>
+                </div>
+                <div class="intro-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <div class="intro-text">
+                        <h4>全程施工监理</h4>
+                        <p>管家定期巡查工地，监督施工质量，确保工程按时按质完成。</p>
+                    </div>
+                </div>
+                <div class="intro-item">
+                    <i class="fas fa-handshake"></i>
+                    <div class="intro-text">
+                        <h4>材料与供应商管理</h4>
+                        <p>协助选购建材，对接可靠供应商，确保材料质量，帮助控制预算。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 服务流程 -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-list-ol"></i> 服务流程</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">需求沟通</div>
+                    <div class="step-desc">了解您的装修需求、预算和风格偏好</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">方案设计</div>
+                    <div class="step-desc">提供专业设计方案和预算规划</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">施工监理</div>
+                    <div class="step-desc">全程监督施工质量与进度</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">验收交付</div>
+                    <div class="step-desc">最终验收，确保满意后交付</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 管家团队 -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-users"></i> 专业管家团队</h2>
+            <div class="butler-list">
+                <div class="butler-item">
+                    <div class="butler-img">
+                        <i class="fas fa-user-circle fa-4x"></i>
+                    </div>
+                    <div class="butler-info">
+                        <div class="butler-name">张明轩</div>
+                        <div class="butler-title">高级装修管家</div>
+                        <div class="butler-exp">10年装修行业经验，擅长现代简约风格</div>
+                        <div class="butler-stats">
+                            <span>服务项目: 152个</span>
+                            <span>评分: 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="butler-item">
+                    <div class="butler-img">
+                        <i class="fas fa-user-circle fa-4x"></i>
+                    </div>
+                    <div class="butler-info">
+                        <div class="butler-name">李思雨</div>
+                        <div class="butler-title">设计型装修管家</div>
+                        <div class="butler-exp">8年经验，室内设计专业，专注北欧与日式风格</div>
+                        <div class="butler-stats">
+                            <span>服务项目: 128个</span>
+                            <span>评分: 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="butler-item">
+                    <div class="butler-img">
+                        <i class="fas fa-user-circle fa-4x"></i>
+                    </div>
+                    <div class="butler-info">
+                        <div class="butler-name">王建国</div>
+                        <div class="butler-title">工程监理专家</div>
+                        <div class="butler-exp">15年施工管理经验，擅长复杂户型改造</div>
+                        <div class="butler-stats">
+                            <span>服务项目: 203个</span>
+                            <span>评分: 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 服务套餐 -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-box-open"></i> 选择服务套餐</h2>
+            <div class="plans">
+                <div class="plan-item" id="basic-plan">
+                    <div class="plan-header">
+                        <div class="plan-name">基础套餐</div>
+                        <div class="plan-tag">最受欢迎</div>
+                    </div>
+                    <div class="plan-price">¥2,999</div>
+                    <div class="plan-period">服务期: 3个月</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 一对一专属装修管家</li>
+                        <li><i class="fas fa-check"></i> 2次现场勘查与测量</li>
+                        <li><i class="fas fa-check"></i> 设计方案与预算规划</li>
+                        <li><i class="fas fa-check"></i> 每周施工进度汇报</li>
+                        <li><i class="fas fa-times" style="color:#f44336;"></i> 材料选购陪同</li>
+                        <li><i class="fas fa-times" style="color:#f44336;"></i> 供应商对接与管理</li>
+                    </ul>
+                    <button class="select-plan-btn" data-plan="基础套餐" data-price="2999">选择此套餐</button>
+                </div>
+                
+                <div class="plan-item selected" id="standard-plan">
+                    <div class="plan-header">
+                        <div class="plan-name">标准套餐</div>
+                        <div class="plan-tag">推荐</div>
+                    </div>
+                    <div class="plan-price">¥4,999</div>
+                    <div class="plan-period">服务期: 6个月</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 一对一专属装修管家</li>
+                        <li><i class="fas fa-check"></i> 4次现场勘查与测量</li>
+                        <li><i class="fas fa-check"></i> 完整设计方案与3D效果图</li>
+                        <li><i class="fas fa-check"></i> 每周施工进度汇报</li>
+                        <li><i class="fas fa-check"></i> 材料选购陪同(2次)</li>
+                        <li><i class="fas fa-times" style="color:#f44336;"></i> 供应商对接与管理</li>
+                    </ul>
+                    <button class="select-plan-btn" data-plan="标准套餐" data-price="4999">选择此套餐</button>
+                </div>
+                
+                <div class="plan-item" id="premium-plan">
+                    <div class="plan-header">
+                        <div class="plan-name">尊享套餐</div>
+                    </div>
+                    <div class="plan-price">¥8,999</div>
+                    <div class="plan-period">服务期: 12个月</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 一对一专属装修管家</li>
+                        <li><i class="fas fa-check"></i> 不限次现场勘查与测量</li>
+                        <li><i class="fas fa-check"></i> 完整设计方案与3D效果图</li>
+                        <li><i class="fas fa-check"></i> 每日施工进度汇报</li>
+                        <li><i class="fas fa-check"></i> 材料选购陪同(不限次)</li>
+                        <li><i class="fas fa-check"></i> 供应商对接与管理</li>
+                    </ul>
+                    <button class="select-plan-btn" data-plan="尊享套餐" data-price="8999">选择此套餐</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 购买弹窗 -->
+        <div class="modal-overlay" id="purchaseModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">购买管家服务</h3>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                
+                <div id="purchaseForm">
+                    <div class="form-group">
+                        <label class="form-label">选择的服务套餐</label>
+                        <input type="text" class="form-input" id="selectedPlanInput" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">服务价格</label>
+                        <input type="text" class="form-input" id="selectedPriceInput" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">您的姓名</label>
+                        <input type="text" class="form-input" id="customerName" placeholder="请输入您的姓名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">手机号码</label>
+                        <input type="tel" class="form-input" id="customerPhone" placeholder="请输入您的手机号码">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">房屋面积(㎡)</label>
+                        <input type="number" class="form-input" id="houseArea" placeholder="请输入房屋面积" min="30" max="500">
+                    </div>
+                    
+                    <button class="purchase-btn" id="confirmPurchase">立即购买</button>
+                </div>
+                
+                <!-- 购买成功提示 -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>购买成功！</h3>
+                    <p>您的管家服务已购买成功，专属装修管家将在24小时内与您联系。</p>
+                    <button class="purchase-btn" id="closeSuccess">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部购买栏 -->
+    <div class="footer">
+        <div class="cart-summary">
+            <div class="cart-title">当前选择</div>
+            <div class="cart-price" id="cartPrice">¥4,999</div>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">立即购买</button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 当前选中的套餐
+            let selectedPlan = {
+                name: '标准套餐',
+                price: '4999'
+            };
+            
+            // 更新底部价格显示
+            function updateCartPrice() {
+                document.getElementById('cartPrice').textContent = '¥' + parseInt(selectedPlan.price).toLocaleString();
+                document.getElementById('selectedPlanInput').value = selectedPlan.name;
+                document.getElementById('selectedPriceInput').value = '¥' + parseInt(selectedPlan.price).toLocaleString();
+            }
+            
+            // 套餐选择功能
+            const planItems = document.querySelectorAll('.plan-item');
+            const selectPlanBtns = document.querySelectorAll('.select-plan-btn');
+            
+            // 初始化选中状态
+            planItems.forEach(item => {
+                if (item.id === 'standard-plan') {
+                    item.classList.add('selected');
+                }
+            });
+            
+            // 点击选择套餐
+            selectPlanBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const plan = this.getAttribute('data-plan');
+                    const price = this.getAttribute('data-price');
+                    
+                    // 更新选中套餐
+                    selectedPlan.name = plan;
+                    selectedPlan.price = price;
+                    
+                    // 更新UI选中状态
+                    planItems.forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // 找到对应的套餐项并添加选中状态
+                    let planId = '';
+                    if (plan === '基础套餐') planId = 'basic-plan';
+                    if (plan === '标准套餐') planId = 'standard-plan';
+                    if (plan === '尊享套餐') planId = 'premium-plan';
+                    
+                    document.getElementById(planId).classList.add('selected');
+                    
+                    // 更新价格显示
+                    updateCartPrice();
+                    
+                    // 滚动到底部
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 购买弹窗功能
+            const purchaseModal = document.getElementById('purchaseModal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const closeModal = document.getElementById('closeModal');
+            const closeSuccess = document.getElementById('closeSuccess');
+            const confirmPurchase = document.getElementById('confirmPurchase');
+            const purchaseForm = document.getElementById('purchaseForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // 打开购买弹窗
+            checkoutBtn.addEventListener('click', function() {
+                updateCartPrice();
+                purchaseForm.style.display = 'block';
+                successMessage.style.display = 'none';
+                purchaseModal.style.display = 'flex';
+            });
+            
+            // 关闭购买弹窗
+            closeModal.addEventListener('click', function() {
+                purchaseModal.style.display = 'none';
+            });
+            
+            // 关闭成功提示
+            closeSuccess.addEventListener('click', function() {
+                purchaseModal.style.display = 'none';
+                // 重置表单
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerPhone').value = '';
+                document.getElementById('houseArea').value = '';
+            });
+            
+            // 点击弹窗外部关闭
+            purchaseModal.addEventListener('click', function(e) {
+                if (e.target === purchaseModal) {
+                    purchaseModal.style.display = 'none';
+                }
+            });
+            
+            // 确认购买
+            confirmPurchase.addEventListener('click', function() {
+                const customerName = document.getElementById('customerName').value.trim();
+                const customerPhone = document.getElementById('customerPhone').value.trim();
+                const houseArea = document.getElementById('houseArea').value.trim();
+                
+                // 简单验证
+                if (!customerName) {
+                    alert('请输入您的姓名');
+                    return;
+                }
+                
+                if (!customerPhone || !/^1[3-9]\d{9}$/.test(customerPhone)) {
+                    alert('请输入正确的手机号码');
+                    return;
+                }
+                
+                if (!houseArea || houseArea < 30 || houseArea > 500) {
+                    alert('请输入30-500平方米之间的房屋面积');
+                    return;
+                }
+                
+                // 显示成功消息
+                purchaseForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // 模拟购买成功，实际应用中这里应该发送到服务器
+                console.log('购买信息:', {
+                    套餐: selectedPlan.name,
+                    价格: selectedPlan.price,
+                    姓名: customerName,
+                    手机: customerPhone,
+                    面积: houseArea
+                });
+            });
+            
+            // 初始化价格显示
+            updateCartPrice();
+        });
+    </script>
+</body>
+</html>

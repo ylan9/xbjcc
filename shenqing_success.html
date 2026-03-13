@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贷款申请提交成功 - 元宝金融</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .success-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .success-header {
+            background: linear-gradient(90deg, #2ecc71, #1abc9c);
+            color: white;
+            text-align: center;
+            padding: 40px 30px 30px;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+        }
+
+        .success-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .success-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .success-content {
+            padding: 40px 30px;
+        }
+
+        .application-info {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            background-color: #fff5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .next-steps {
+            margin-bottom: 30px;
+        }
+
+        .next-steps h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .next-steps h2 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        .steps-list {
+            list-style-type: none;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .step-number {
+            background-color: #3498db;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            margin-right: 15px;
+            margin-top: 2px;
+        }
+
+        .step-text {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+            transform: translateY(-3px);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+        }
+
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .success-container {
+                border-radius: 15px;
+            }
+            
+            .success-header {
+                padding: 30px 20px 25px;
+            }
+            
+            .success-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+            
+            .success-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .success-content {
+                padding: 30px 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>贷款申请提交成功！</h1>
+            <p>您的申请已进入审核流程，请保持电话畅通</p>
+        </div>
+        
+        <div class="success-content">
+            <div class="application-info">
+                <div class="info-item">
+                    <span class="info-label">申请编号：</span>
+                    <span class="info-value" id="application-id">L-20260310-7582</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">提交时间：</span>
+                    <span class="info-value" id="submission-time">2026年3月10日 14:30</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">预计处理时长：</span>
+                    <span class="info-value"><span class="highlight">1-3个工作日</span></span>
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h2><i class="fas fa-list-ol"></i> 接下来会发生什么？</h2>
+                <ul class="steps-list">
+                    <li class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">
+                            <div class="step-title">初步审核</div>
+                            <div class="step-desc">我们的审核专员将在24小时内对您的申请材料进行初步审核。</div>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">
+                            <div class="step-title">电话沟通</div>
+                            <div class="step-desc">审核通过后，专员会通过您预留的电话与您联系，确认详细信息。</div>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">
+                            <div class="step-title">最终审批与放款</div>
+                            <div class="step-desc">完成所有验证后，审批结果将以短信通知，款项将打入您指定的账户。</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="trackApplication()">
+                    <i class="fas fa-search"></i> 跟踪申请进度
+                </button>
+                <a href="#" class="btn btn-secondary" onclick="returnToHome()">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>感谢您选择元宝金融！如有任何疑问，请随时联系我们。</p>
+        <div class="contact-info">
+            <p>客服热线：<a href="tel:400-123-4567">400-123-4567</a> | 
+               服务时间：工作日 9:00-18:00</p>
+            <p>电子邮箱：<a href="mailto:support@yuanbao.finance">support@yuanbao.finance</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // 自动生成申请编号（模拟）
+        function generateApplicationId() {
+            const date = new Date();
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            return `L-${year}${month}${day}-${randomNum}`;
+        }
+        
+        // 设置当前时间
+        function setCurrentTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            const timeString = now.toLocaleDateString('zh-CN', options);
+            document.getElementById('submission-time').textContent = timeString;
+        }
+        
+        // 跟踪申请进度
+        function trackApplication() {
+            const appId = document.getElementById('application-id').textContent;
+            alert(`您将跳转到申请跟踪页面，申请编号：${appId}\n\n（此功能在完整网站中实现）`);
+            // 在实际应用中，这里会跳转到跟踪页面
+            // window.location.href = `/track/${appId}`;
+        }
+        
+        // 返回首页
+        function returnToHome() {
+            alert('返回首页');
+            // 在实际应用中，这里会跳转到首页
+            // window.location.href = '/';
+            return false;
+        }
+        
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('application-id').textContent = generateApplicationId();
+            setCurrentTime();
+            
+            // 模拟申请成功提示
+            console.log('贷款申请成功页面已加载');
+            console.log('申请编号：', document.getElementById('application-id').textContent);
+        });
+    </script>
+</body>
+</html>

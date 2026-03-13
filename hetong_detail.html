@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>合同详情 - 提款记录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+            padding-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+        
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, #0066ff 0%, #00aaff 100%);
+            color: white;
+            padding: 20px 16px;
+            border-radius: 0 0 16px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.15);
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 13px;
+        }
+        
+        /* 卡片通用样式 */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title .badge {
+            background-color: #f0f7ff;
+            color: #0066ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* 合同信息 */
+        .contract-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        .info-value.amount {
+            color: #ff6600;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* 提款记录 */
+        .withdrawal-list {
+            margin-top: 8px;
+        }
+        
+        .withdrawal-item {
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .withdrawal-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .withdrawal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .withdrawal-id {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .withdrawal-amount {
+            font-weight: 600;
+            color: #ff6600;
+        }
+        
+        .withdrawal-detail {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .withdrawal-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fff7e6;
+            color: #fa8c16;
+        }
+        
+        .status-approved {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .status-rejected {
+            background-color: #fff1f0;
+            color: #ff4d4f;
+        }
+        
+        /* 操作按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #f0f0f0;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-approve {
+            background-color: #52c41a;
+            color: white;
+        }
+        
+        .btn-reject {
+            background-color: #ff4d4f;
+            color: white;
+        }
+        
+        .btn-approve:hover, .btn-reject:hover {
+            opacity: 0.9;
+        }
+        
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .modal-body {
+            padding: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #0066ff;
+            box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.1);
+        }
+        
+        .modal-footer {
+            padding: 12px 16px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-cancel {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .btn-submit {
+            background-color: #0066ff;
+            color: white;
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .contract-info {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .header {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 -->
+        <div class="header">
+            <h1>合同详情</h1>
+            <div class="subtitle">查看合同信息与提款记录</div>
+        </div>
+        
+        <!-- 合同基本信息 -->
+        <div class="card">
+            <div class="card-title">
+                合同信息
+                <span class="badge">进行中</span>
+            </div>
+            <div class="contract-info">
+                <div class="info-item">
+                    <div class="info-label">合同编号</div>
+                    <div class="info-value" id="contractNo">HT20250315001</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">客户名称</div>
+                    <div class="info-value" id="clientName">华美建材有限公司</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">合同金额</div>
+                    <div class="info-value amount" id="contractAmount">￥500,000.00</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">已提款金额</div>
+                    <div class="info-value" id="withdrawnAmount">￥150,000.00</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">合同状态</div>
+                    <div class="info-value" id="contractStatus">执行中</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">创建日期</div>
+                    <div class="info-value" id="createDate">2025-03-15</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 提款记录 -->
+        <div class="card">
+            <div class="card-title">
+                提款申请记录
+                <span class="badge" id="withdrawalCount">3 条记录</span>
+            </div>
+            
+            <div class="withdrawal-list" id="withdrawalList">
+                <!-- 提款记录将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- 空状态 -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div>📄</div>
+                <p>暂无提款申请记录</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 拒绝原因模态框 -->
+    <div class="modal-overlay" id="rejectModal">
+        <div class="modal-content">
+            <div class="modal-header">拒绝提款申请</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rejectReason">请填写拒绝原因：</label>
+                    <textarea 
+                        class="form-control" 
+                        id="rejectReason" 
+                        placeholder="请详细说明拒绝此提款申请的原因..."
+                        maxlength="200"
+                    ></textarea>
+                    <div style="text-align: right; font-size: 12px; color: #999; margin-top: 4px;">
+                        <span id="charCount">0</span>/200
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="cancelReject">取消</button>
+                <button class="btn btn-submit" id="confirmReject">确认拒绝</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟提款记录数据
+        const withdrawalRecords = [
+            {
+                id: "WD2025032001",
+                amount: 80000,
+                date: "2025-03-20 14:30",
+                status: "approved", // pending, approved, rejected
+                rejectReason: ""
+            },
+            {
+                id: "WD2025032501",
+                amount: 70000,
+                date: "2025-03-25 10:15",
+                status: "pending",
+                rejectReason: ""
+            },
+            {
+                id: "WD2025031801",
+                amount: 50000,
+                date: "2025-03-18 09:45",
+                status: "rejected",
+                rejectReason: "申请材料不完整，请补充银行账户信息后重新提交"
+            }
+        ];
+        
+        // 当前正在处理的提款ID
+        let currentWithdrawalId = null;
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 渲染提款记录列表
+            renderWithdrawalList();
+            
+            // 绑定模态框事件
+            bindModalEvents();
+            
+            // 更新记录数量
+            document.getElementById('withdrawalCount').textContent = `${withdrawalRecords.length} 条记录`;
+        });
+        
+        // 渲染提款记录列表
+        function renderWithdrawalList() {
+            const withdrawalList = document.getElementById('withdrawalList');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (withdrawalRecords.length === 0) {
+                withdrawalList.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            withdrawalList.innerHTML = '';
+            emptyState.style.display = 'none';
+            
+            withdrawalRecords.forEach(record => {
+                const item = document.createElement('div');
+                item.className = 'withdrawal-item';
+                
+                // 状态文本和样式
+                let statusText = '';
+                let statusClass = '';
+                
+                switch(record.status) {
+                    case 'pending':
+                        statusText = '待处理';
+                        statusClass = 'status-pending';
+                        break;
+                    case 'approved':
+                        statusText = '已通过';
+                        statusClass = 'status-approved';
+                        break;
+                    case 'rejected':
+                        statusText = '已拒绝';
+                        statusClass = 'status-rejected';
+                        break;
+                }
+                
+                // 操作按钮（仅待处理状态显示）
+                let actionButtons = '';
+                if (record.status === 'pending') {
+                    actionButtons = `
+                        <div class="action-buttons">
+                            <button class="btn btn-approve" onclick="approveWithdrawal('${record.id}')">通过</button>
+                            <button class="btn btn-reject" onclick="showRejectModal('${record.id}')">拒绝</button>
+                        </div>
+                    `;
+                }
+                
+                // 拒绝原因（如果存在）
+                let rejectReasonHtml = '';
+                if (record.status === 'rejected' && record.rejectReason) {
+                    rejectReasonHtml = `
+                        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #f0f0f0; font-size: 12px; color: #ff4d4f;">
+                            <div style="font-weight: 500; margin-bottom: 2px;">拒绝原因：</div>
+                            <div>${record.rejectReason}</div>
+                        </div>
+                    `;
+                }
+                
+                item.innerHTML = `
+                    <div class="withdrawal-header">
+                        <div class="withdrawal-id">${record.id}</div>
+                        <div class="withdrawal-amount">￥${record.amount.toLocaleString()}</div>
+                    </div>
+                    <div class="withdrawal-detail">
+                        <div>${record.date}</div>
+                        <div>
+                            <span class="withdrawal-status ${statusClass}">${statusText}</span>
+                        </div>
+                    </div>
+                    ${rejectReasonHtml}
+                    ${actionButtons}
+                `;
+                
+                withdrawalList.appendChild(item);
+            });
+        }
+        
+        // 绑定模态框事件
+        function bindModalEvents() {
+            const rejectModal = document.getElementById('rejectModal');
+            const rejectReason = document.getElementById('rejectReason');
+            const cancelReject = document.getElementById('cancelReject');
+            const confirmReject = document.getElementById('confirmReject');
+            const charCount = document.getElementById('charCount');
+            
+            // 字符计数
+            rejectReason.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+            });
+            
+            // 取消拒绝
+            cancelReject.addEventListener('click', function() {
+                rejectModal.style.display = 'none';
+                rejectReason.value = '';
+                charCount.textContent = '0';
+                currentWithdrawalId = null;
+            });
+            
+            // 确认拒绝
+            confirmReject.addEventListener('click', function() {
+                const reason = rejectReason.value.trim();
+                
+                if (!reason) {
+                    alert('请填写拒绝原因');
+                    return;
+                }
+                
+                if (reason.length < 5) {
+                    alert('拒绝原因至少需要5个字符');
+                    return;
+                }
+                
+                // 处理拒绝操作
+                processRejection(currentWithdrawalId, reason);
+                
+                // 关闭模态框
+                rejectModal.style.display = 'none';
+                rejectReason.value = '';
+                charCount.textContent = '0';
+                currentWithdrawalId = null;
+            });
+            
+            // 点击模态框外部关闭
+            rejectModal.addEventListener('click', function(e) {
+                if (e.target === rejectModal) {
+                    rejectModal.style.display = 'none';
+                    rejectReason.value = '';
+                    charCount.textContent = '0';
+                    currentWithdrawalId = null;
+                }
+            });
+        }
+        
+        // 显示拒绝模态框
+        function showRejectModal(withdrawalId) {
+            currentWithdrawalId = withdrawalId;
+            document.getElementById('rejectModal').style.display = 'flex';
+            document.getElementById('rejectReason').focus();
+        }
+        
+        // 通过提款申请
+        function approveWithdrawal(withdrawalId) {
+            if (!confirm(`确认通过提款申请 ${withdrawalId} 吗？`)) {
+                return;
+            }
+            
+            // 在实际应用中，这里应该发送API请求到服务器
+            // 模拟处理
+            const record = withdrawalRecords.find(r => r.id === withdrawalId);
+            if (record && record.status === 'pending') {
+                record.status = 'approved';
+                
+                // 更新已提款金额
+                updateWithdrawnAmount(record.amount);
+                
+                // 重新渲染列表
+                renderWithdrawalList();
+                
+                alert(`提款申请 ${withdrawalId} 已通过`);
+            }
+        }
+        
+        // 处理拒绝操作
+        function processRejection(withdrawalId, reason) {
+            // 在实际应用中，这里应该发送API请求到服务器
+            // 模拟处理
+            const record = withdrawalRecords.find(r => r.id === withdrawalId);
+            if (record && record.status === 'pending') {
+                record.status = 'rejected';
+                record.rejectReason = reason;
+                
+                // 重新渲染列表
+                renderWithdrawalList();
+                
+                alert(`提款申请 ${withdrawalId} 已拒绝`);
+            }
+        }
+        
+        // 更新已提款金额（模拟）
+        function updateWithdrawnAmount(amount) {
+            const withdrawnEl = document.getElementById('withdrawnAmount');
+            const currentText = withdrawnEl.textContent;
+            const currentAmount = parseFloat(currentText.replace(/[￥,]/g, ''));
+            const newAmount = currentAmount + amount;
+            
+            // 格式化金额显示
+            withdrawnEl.textContent = '￥' + newAmount.toLocaleString('zh-CN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+        
+        // 模拟添加新提款记录（仅用于演示）
+        window.demoAddNewWithdrawal = function() {
+            const newId = 'WD' + new Date().getTime().toString().slice(-8);
+            const newAmount = Math.floor(Math.random() * 50000) + 10000;
+            
+            withdrawalRecords.unshift({
+                id: newId,
+                amount: newAmount,
+                date: new Date().toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).replace(/\//g, '-'),
+                status: 'pending',
+                rejectReason: ''
+            });
+            
+            // 更新记录数量
+            document.getElementById('withdrawalCount').textContent = `${withdrawalRecords.length} 条记录`;
+            
+            // 重新渲染列表
+            renderWithdrawalList();
+            
+            alert(`已添加新的待处理提款申请: ${newId}, 金额: ￥${newAmount.toLocaleString()}`);
+        };
+    </script>
+</body>
+</html>

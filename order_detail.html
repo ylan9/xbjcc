@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>订单详情</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 顶部标题栏 */
+        .header {
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            font-size: 20px;
+            color: #333;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* 订单状态卡片 */
+        .order-status-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .order-no {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .order-no span {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .order-time {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #fff2e8;
+            color: #fa541c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .status-badge i {
+            margin-right: 5px;
+            font-size: 12px;
+        }
+        
+        /* 信息区块 */
+        .info-block {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .block-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .block-title i {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            display: flex;
+        }
+        
+        .info-label {
+            width: 80px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .info-content {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        /* 商品列表 */
+        .product-list {
+            background-color: #fff;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-item {
+            padding: 15px;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-image {
+            width: 70px;
+            height: 70px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .product-image i {
+            font-size: 30px;
+            color: #ccc;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .product-brand {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            color: #fa541c;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .product-quantity {
+            position: absolute;
+            right: 15px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* 底部支付栏 */
+        .payment-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .total-amount {
+            flex: 1;
+        }
+        
+        .total-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .total-price {
+            color: #fa541c;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .pay-btn {
+            background-color: #fa541c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .pay-btn:hover {
+            background-color: #e84a19;
+        }
+        
+        /* 备注区域 */
+        .remark-box {
+            background-color: #f8f8f8;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 360px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .payment-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .total-amount {
+                margin-bottom: 10px;
+            }
+            
+            .pay-btn {
+                width: 100%;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .order-status-card, .info-block, .product-list, .payment-bar {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="page-title">订单详情</h1>
+        </div>
+        
+        <!-- 订单状态卡片 -->
+        <div class="order-status-card">
+            <div class="order-no">订单号：<span>DD20250228123456</span></div>
+            <div class="order-time">下单时间：2026-02-28 14:30:25</div>
+            <div class="status-badge">
+                <i class="fas fa-clock"></i> 待支付
+            </div>
+        </div>
+        
+        <!-- 配送信息 -->
+        <div class="info-block">
+            <div class="block-title">
+                配送信息
+                <i class="fas fa-truck"></i>
+            </div>
+            <div class="info-item">
+                <div class="info-label">姓名</div>
+                <div class="info-content">张先生</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">手机号</div>
+                <div class="info-content">138****8888</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">门店地址</div>
+                <div class="info-content">建材市场B区5号门店</div>
+            </div>
+        </div>
+        
+        <!-- 订单备注 -->
+        <div class="info-block">
+            <div class="block-title">
+                订单备注
+                <i class="fas fa-edit"></i>
+            </div>
+            <div class="remark-box">
+                请周末配送，到货前请提前30分钟电话联系
+            </div>
+        </div>
+        
+        <!-- 商品清单 -->
+        <div class="product-list">
+            <div class="product-item">
+                <div class="product-image">
+                    <i class="fas fa-square"></i>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">瓷砖地板-马可波罗800x800</div>
+                    <div class="product-brand">品牌：马可波罗</div>
+                    <div class="product-price">¥1800</div>
+                </div>
+                <div class="product-quantity">×20</div>
+            </div>
+            
+            <div class="product-item">
+                <div class="product-image">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">美缝剂-德高防水</div>
+                    <div class="product-brand">品牌：德高</div>
+                    <div class="product-price">¥680</div>
+                </div>
+                <div class="product-quantity">×5</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部支付栏 -->
+    <div class="payment-bar">
+        <div class="total-amount">
+            <div class="total-label">实付款</div>
+            <div class="total-price">¥39400</div>
+        </div>
+        <button class="pay-btn" id="payButton">
+            立即支付
+        </button>
+    </div>
+
+    <script>
+        // 计算总金额
+        function calculateTotal() {
+            const product1Price = 1800;
+            const product1Quantity = 20;
+            const product2Price = 680;
+            const product2Quantity = 5;
+            
+            const total = (product1Price * product1Quantity) + (product2Price * product2Quantity);
+            return total;
+        }
+        
+        // 更新总金额显示
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalPriceElement = document.querySelector('.total-price');
+            const total = calculateTotal();
+            totalPriceElement.textContent = '¥' + total.toLocaleString();
+            
+            // 支付按钮点击事件
+            const payButton = document.getElementById('payButton');
+            payButton.addEventListener('click', function() {
+                location.assign('pay.html')
+                // 在实际应用中，这里会跳转到支付页面
+            });
+            
+            // 返回按钮点击事件
+            const backButton = document.querySelector('.back-btn');
+            backButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                // alert('返回上一页');
+				history.back()
+                // 在实际应用中，这里会返回上一页
+            });
+        });
+    </script>
+</body>
+</html>

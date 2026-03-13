@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<title>创建订单</title>
+		<style>
+			html,
+			body {
+				
+			}
+			
+			*{
+				margin: 0px;
+				padding: 0px;
+				font-size: 12px;
+			}
+			.item{
+				border: 1px solid #bdd9fd;
+				border-radius: 1rem;
+				margin-bottom: 12px;
+			}
+			.btn{
+				flex:1;
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				justify-content: center;
+				margin: 0.2rem;
+				background-color: antiquewhite;
+				padding: 0.4rem;
+				border-radius: 1rem;
+				font-size: 14px;
+				height:3rem;
+			}
+		</style>
+	</head>
+
+	<body >
+		<div style="position: fixed;top:0px;left:0px;width: 100%;height: 4rem;border-bottom: 1px solid #eeeeee;background-color: #fff;">
+			<div style="display: flex;flex-direction: row;align-items: center;box-sizing: border-box;padding: 0 12px;margin-top: 12px;">
+				<svg t="1773062809672" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7833" 
+				width="16" height="16"><path d="M209.202 516.397l496.51-496.51 105.966 105.967-496.51 496.51-105.966-105.967z" fill="#515151" p-id="7834"></path>
+				<path d="M315.153 419.498l496.51 496.51-105.966 105.967-496.51-496.51 105.966-105.967z" fill="#515151" p-id="7835"></path></svg>
+				<span style="font-size: 20px;margin-left: 12px;">创建订单</span>
+				<div style="flex:1;"></div>
+			</div>
+		</div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;margin-top: 4rem;">
+			<div style="color: #888;">客户信息</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin: 12px 0;">
+				<span style="flex:1;color: #888;">客户姓名</span>
+				<span>张先生</span>
+			</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin: 12px 0;">
+				<span style="flex:1;color: #888;">联系电话</span>
+				<span>138****8888</span>
+			</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin: 12px 0;">
+				<span style="flex:1;color: #888;">配送地址</span>
+				<span>建材市场B区5号门店</span>
+			</div>
+		</div>
+		<div style="height:0.8rem;background-color: #efefef;"></div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;">
+			<div style="color: #888;">选择品牌</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin: 12px 0;">
+				<select style="width: 100%;height: 3.4rem;border: 1px solid #ccc;border-radius: 0.4rem;box-sizing: border-box;padding-left: 1rem;color: #aaa;">
+					<option>请选择品牌</option>
+					<option>马可波罗</option>
+					<option>诺贝尔</option>
+					<option>蒙娜丽莎</option>
+				</select>
+			</div>
+		</div>
+		<div style="height:0.8rem;background-color: #efefef;"></div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;">
+			<div style="color: #888;">商品信息</div>
+			<div style="display: flex;flex-direction: column;margin: 12px 0;min-height: 4rem;
+			border:1px solid #ccc;box-sizing: border-box;border-radius: 0.6rem;padding: 0.6rem;">
+				<div style="color:#888;">商品名称</div>
+				<div style="margin-top: 0.4rem;">
+					<input style="height:2.8rem;border:1px solid #ccc;width: 100%;background-color: #f9fafb;
+					box-sizing: border-box;padding: 0 0.4rem;border-radius: 0.6rem;outline: none;
+					" placeholder="请输入商品名称"/>
+				</div>
+				<div style="display: flex;flex-direction: row;align-items: center;margin-top: 12px;">
+					<div style="flex:1;margin-right: 6px;">
+						<div style="color:#888;">品牌</div>
+						<div style="margin-top: 0.4rem;">
+							<input style="height:2.8rem;border:1px solid #ccc;width: 100%;background-color: #f9fafb;
+							box-sizing: border-box;padding: 0 0.4rem;border-radius: 0.6rem;outline: none;
+							" placeholder="品牌"/>
+						</div>
+					</div>
+					<div style="flex:1;margin-left: 6px;">
+						<div style="color:#888;">价格（元）</div>
+						<div style="margin-top: 0.4rem;">
+							<input style="height:2.8rem;border:1px solid #ccc;width: 100%;background-color: #f9fafb;
+							box-sizing: border-box;padding: 0 0.4rem;border-radius: 0.6rem;outline: none;
+							" placeholder="0.00"/>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+		<div style="height:0.8rem;background-color: #efefef;"></div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;">
+			<div style="display: flex;flex-direction: row;align-items: center;justify-content: center;
+			background-color: #eff6ff;color: #155dfc;height: 3.4rem;border-radius: 0.8rem;">
+				<svg t="1773064725962" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+				 p-id="9147" width="20" height="20"><path d="M544 851.946667V906.666667a32 32 0 0 1-64 0v-54.72C294.688 835.733333 149.333333 680.170667 149.333333 490.666667v-21.333334a32 32 0 0 1 64 0v21.333334c0 164.949333 133.717333 298.666667 298.666667 298.666666s298.666667-133.717333 298.666667-298.666666v-21.333334a32 32 0 0 1 64 0v21.333334c0 189.514667-145.354667 345.066667-330.666667 361.28zM298.666667 298.56C298.666667 180.8 394.165333 85.333333 512 85.333333c117.781333 0 213.333333 95.541333 213.333333 213.226667v192.213333C725.333333 608.533333 629.834667 704 512 704c-117.781333 0-213.333333-95.541333-213.333333-213.226667V298.56z m64 0v192.213333C362.666667 573.12 429.557333 640 512 640c82.496 0 149.333333-66.805333 149.333333-149.226667V298.56C661.333333 216.213333 594.442667 149.333333 512 149.333333c-82.496 0-149.333333 66.805333-149.333333 149.226667z" fill="#155dfc" p-id="9148"></path></svg>
+				<span style="font-size: 14px;margin-left: 6px;">语音导入识别</span>
+			</div>
+		</div>
+		<div style="height:0.8rem;background-color: #efefef;"></div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;">
+			<div style="color: #888;">样本照片</div>
+			<div style="display: flex;flex-direction: column;align-items: center;margin: 12px 0;height: 7rem;width: 7rem;
+			border: 1px dashed #ccc;border-radius: 0.6rem;display: flex;align-items: center;justify-content: center;
+			">
+				<svg t="1773067956494" class="icon" viewBox="0 0 1024 1024" version="1.1" 
+				xmlns="http://www.w3.org/2000/svg" p-id="10438" width="20" height="20">
+				<path d="M269.44 256l23.296-75.381333A74.666667 74.666667 0 0 1 364.074667 128h295.850666a74.666667 74.666667 0 0 1 71.338667 52.618667L754.56 256H821.333333c64.8 0 117.333333 52.533333 117.333334 117.333333v426.666667c0 64.8-52.533333 117.333333-117.333334 117.333333H202.666667c-64.8 0-117.333333-52.533333-117.333334-117.333333V373.333333c0-64.8 52.533333-117.333333 117.333334-117.333333h66.773333z m23.605333 64H202.666667a53.333333 53.333333 0 0 0-53.333334 53.333333v426.666667a53.333333 53.333333 0 0 0 53.333334 53.333333h618.666666a53.333333 53.333333 0 0 0 53.333334-53.333333V373.333333a53.333333 53.333333 0 0 0-53.333334-53.333333h-90.378666a32 32 0 0 1-30.570667-22.549333l-30.272-97.930667a10.666667 10.666667 0 0 0-10.186667-7.52H364.074667a10.666667 10.666667 0 0 0-10.186667 7.52l-30.272 97.92A32 32 0 0 1 293.045333 320zM512 725.333333c-88.362667 0-160-71.637333-160-160 0-88.362667 71.637333-160 160-160 88.362667 0 160 71.637333 160 160 0 88.362667-71.637333 160-160 160z m0-64a96 96 0 1 0 0-192 96 96 0 0 0 0 192z" fill="#888888" p-id="10439"></path></svg>
+				<div style="color: #888;">添加照片</div>
+			</div>
+			<div style="color: #888;">最多可上传6张照片</div>
+			
+		</div>
+		<div style="height:0.8rem;background-color: #efefef;"></div>
+		
+		<div style="box-sizing: border-box;padding: 1rem;margin-bottom: 8rem;">
+			<div style="color: #888;">备注信息</div>
+			<div style="display: flex;flex-direction: row;align-items: center;margin: 12px 0;">
+				<textarea placeholder="请输入备注信息（选填）" style="width: 100%;height: 8rem;border: 1px solid #eee;
+				box-sizing: border-box;padding: 1rem;background-color: #f9fafb;border-radius: 1rem;outline: none;
+				"></textarea>
+			</div>
+		</div>
+		
+		<div style="position: fixed;height: 6rem;width: 100%;bottom: 0px;box-sizing: border-box;padding: 1rem;background-color: #fff;">
+			<a style="display: flex;align-items: center;justify-content: center;text-decoration: none;
+			height: 4rem;width: 100%;background-color:#2f54fa ;color: #fff;font-size: 14px;border-radius: 1rem;" href="queren_order.html">
+				立即创建
+			</a>
+		</div>
+		
+	</body>
+
+</html>

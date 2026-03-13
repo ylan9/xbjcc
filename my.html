@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的 - 建材商城</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding-bottom: 80px;
+        }
+        
+        /* 顶部标题栏 */
+        .header {
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .setting-btn {
+            color: #666;
+            font-size: 20px;
+            text-decoration: none;
+        }
+        
+        /* 用户信息卡片 */
+        .user-card {
+            background-color: #fff;
+            padding: 20px 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            background: linear-gradient(135deg, #1a5db5 0%, #2a7de9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .user-phone {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .user-id {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .edit-btn {
+            color: #1a5db5;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        
+        /* 订单状态快捷入口 */
+        .order-status-quick {
+            background-color: #fff;
+            padding: 20px 0;
+            margin-bottom: 15px;
+        }
+        
+        .quick-title {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 0 15px 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .quick-items {
+            display: flex;
+            padding: 0 10px;
+        }
+        
+        .quick-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+        }
+        
+        .quick-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 18px;
+        }
+        
+        .quick-icon.pending {
+            background-color: #fff2e8;
+            color: #fa541c;
+        }
+        
+        .quick-icon.paid {
+            background-color: #e6f7ff;
+            color: #1890ff;
+        }
+        
+        .quick-icon.shipped {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .quick-icon.completed {
+            background-color: #f0f7ff;
+            color: #1a5db5;
+        }
+        
+        .quick-text {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .quick-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #fa541c;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 功能菜单 */
+        .menu-section {
+            background-color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        .menu-title {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 15px 15px 10px;
+        }
+        
+        .menu-list {
+            padding: 0 15px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f5f5f5;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        
+        .menu-icon.contract {
+            background-color: #f0f7ff;
+            color: #1a5db5;
+        }
+        
+        .menu-icon.address {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .menu-icon.butler {
+            background-color: #fff2e8;
+            color: #fa541c;
+        }
+        
+        .menu-icon.service {
+            background-color: #f0f7ff;
+            color: #1890ff;
+        }
+        
+        .menu-icon.coupon {
+            background-color: #f6ffed;
+            color: #722ed1;
+        }
+        
+        .menu-icon.favorite {
+            background-color: #fff2e8;
+            color: #eb2f96;
+        }
+        
+        .menu-icon.setting {
+            background-color: #f0f7ff;
+            color: #666;
+        }
+        
+        .menu-info {
+            flex: 1;
+        }
+        
+        .menu-name {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        
+        .menu-desc {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .menu-arrow {
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        /* 底部导航栏 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            display: flex;
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            text-decoration: none;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #1a5db5;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-text {
+            font-size: 12px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 360px) {
+            .user-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .user-name {
+                font-size: 16px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <div class="page-title">我的</div>
+            <a href="#" class="setting-btn" id="settingBtn">
+                <i class="fas fa-cog"></i>
+            </a>
+        </div>
+        
+        <!-- 用户信息卡片 -->
+        <div class="user-card">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+                <div class="user-name">张先生</div>
+                <div class="user-phone">138****8888</div>
+                <div class="user-id">用户ID: UC20250228123456</div>
+            </div>
+            <a href="#" class="edit-btn" id="editProfileBtn">编辑资料</a>
+        </div>
+        
+        <!-- 订单状态快捷入口 -->
+        <div class="order-status-quick">
+            <div class="quick-title">
+                我的订单
+                <a href="#" style="font-size: 14px; color: #666; font-weight: normal; text-decoration: none;" id="viewAllOrders">查看全部 <i class="fas fa-angle-right"></i></a>
+            </div>
+            <div class="quick-items">
+                <a href="#" class="quick-item" data-status="pending">
+                    <div class="quick-icon pending" style="position: relative;">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="quick-count">2</div>
+                    </div>
+                    <div class="quick-text">待支付</div>
+                </a>
+                <a href="#" class="quick-item" data-status="paid">
+                    <div class="quick-icon paid" style="position: relative;">
+                        <i class="fas fa-truck"></i>
+                        <div class="quick-count">1</div>
+                    </div>
+                    <div class="quick-text">待发货</div>
+                </a>
+                <a href="#" class="quick-item" data-status="shipped">
+                    <div class="quick-icon shipped">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="quick-text">待收货</div>
+                </a>
+                <a href="#" class="quick-item" data-status="completed">
+                    <div class="quick-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="quick-text">已完成</div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 功能菜单 - 账户管理 -->
+        <div class="menu-section">
+            <div class="menu-title">账户管理</div>
+            <div class="menu-list">
+                <a href="#" class="menu-item" id="contractMenu">
+                    <div class="menu-icon contract">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">合同管理</div>
+                        <div class="menu-desc">查看和管理您的装修合同</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="menu-item" id="addressMenu">
+                    <div class="menu-icon address">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">地址管理</div>
+                        <div class="menu-desc">管理您的收货地址</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="menu-item" id="couponMenu">
+                    <div class="menu-icon coupon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">优惠券</div>
+                        <div class="menu-desc">查看可用的优惠券</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="menu-item" id="favoriteMenu">
+                    <div class="menu-icon favorite">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">我的收藏</div>
+                        <div class="menu-desc">查看收藏的商品和商家</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 功能菜单 - 服务与支持 -->
+        <div class="menu-section">
+            <div class="menu-title">服务与支持</div>
+            <div class="menu-list">
+                <a href="#" class="menu-item" id="butlerMenu">
+                    <div class="menu-icon butler">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">管家服务</div>
+                        <div class="menu-desc">一对一装修管家，全程服务</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="menu-item" id="serviceMenu">
+                    <div class="menu-icon service">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">在线客服</div>
+                        <div class="menu-desc">7x24小时在线咨询</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="menu-item" id="settingMenu">
+                    <div class="menu-icon setting">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-name">设置</div>
+                        <div class="menu-desc">账户设置与隐私</div>
+                    </div>
+                    <div class="menu-arrow">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部导航栏 -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item" data-tab="home">
+            <div class="nav-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="nav-text">首页</div>
+        </a>
+        <a href="#" class="nav-item" data-tab="order">
+            <div class="nav-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="nav-text">订单</div>
+        </a>
+        <a href="#" class="nav-item active" data-tab="my">
+            <div class="nav-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="nav-text">我的</div>
+        </a>
+    </div>
+
+    <script>
+        // 底部导航切换
+        function setupBottomNav() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有active类
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // 为当前点击的项添加active类
+                    this.classList.add('active');
+                    
+                    const tab = this.getAttribute('data-tab');
+                    
+                    // 根据tab切换内容
+                    switch(tab) {
+                        case 'home':
+                            location.assign('main.html')
+                            // 实际应用中这里会跳转到首页
+                            break;
+                        case 'order':
+                            location.assign('order_list.html')
+                            // 实际应用中这里会跳转到订单页面
+                            break;
+                        case 'my':
+                            // 我的页面已显示
+                            break;
+                    }
+                });
+            });
+        }
+        
+        // 设置按钮点击事件
+        function setupSettingButton() {
+            const settingBtn = document.getElementById('settingBtn');
+            
+            settingBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('打开设置页面');
+            });
+        }
+        
+        // 编辑资料按钮点击事件
+        function setupEditProfileButton() {
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            
+            editProfileBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('打开编辑资料页面');
+            });
+        }
+        
+        // 查看全部订单点击事件
+        function setupViewAllOrders() {
+            const viewAllOrders = document.getElementById('viewAllOrders');
+            
+            viewAllOrders.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('跳转到订单列表页面');
+            });
+        }
+        
+        // 订单状态快捷入口点击事件
+        function setupQuickOrderItems() {
+            const quickItems = document.querySelectorAll('.quick-item');
+            
+            quickItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const status = this.getAttribute('data-status');
+                    
+                    let statusText = '';
+                    switch(status) {
+                        case 'pending':
+                            statusText = '待支付';
+                            break;
+                        case 'paid':
+                            statusText = '待发货';
+                            break;
+                        case 'shipped':
+                            statusText = '待收货';
+                            break;
+                        case 'completed':
+                            statusText = '已完成';
+                            break;
+                    }
+                    
+                    alert(`跳转到${statusText}订单列表`);
+                });
+            });
+        }
+        
+        // 功能菜单点击事件
+        function setupMenuItems() {
+            // 合同管理
+            document.getElementById('contractMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                // alert('跳转到合同管理页面\n查看和管理您的装修合同、设计合同等');
+				location.assign('hetong.html')
+            });
+            
+            // 地址管理
+            document.getElementById('addressMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                // alert('跳转到地址管理页面\n管理您的收货地址，可添加、编辑、删除地址');
+				location.assign('address.html')
+            });
+            
+            // 优惠券
+            document.getElementById('couponMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('跳转到优惠券页面\n查看可用优惠券，共3张未使用');
+            });
+            
+            // 我的收藏
+            document.getElementById('favoriteMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('跳转到我的收藏页面\n查看收藏的商家和商品');
+            });
+            
+            // 管家服务
+            document.getElementById('butlerMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                location.assign('zxgj.html')
+            });
+            
+            // 在线客服
+            document.getElementById('serviceMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                location.assign('address.html')
+            });
+            
+            // 设置
+            document.getElementById('settingMenu').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('跳转到设置页面\n账户设置、隐私设置、通知设置等');
+            });
+        }
+        
+        // 初始化页面
+        function initPage() {
+            setupBottomNav();
+            setupSettingButton();
+            setupEditProfileButton();
+            setupViewAllOrders();
+            setupQuickOrderItems();
+            setupMenuItems();
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

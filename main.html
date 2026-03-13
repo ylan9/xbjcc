@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>建材商城 - 首页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 0 80px;
+        }
+        
+        /* 顶部搜索栏 */
+        .header {
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a5db5;
+            margin-right: 15px;
+        }
+        
+        .search-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background-color: #f8f8f8;
+            border-radius: 20px;
+            padding: 8px 15px;
+        }
+        
+        .search-icon {
+            color: #999;
+            margin-right: 8px;
+        }
+        
+        .search-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+        }
+        
+        /* 轮播图 */
+        .banner {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #1a5db5 0%, #2a7de9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            padding: 25px 20px;
+            color: white;
+        }
+        
+        .banner-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .banner-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .banner-decoration {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, 30%);
+        }
+        
+        /* 商家列表标题 */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 20px 15px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-subtitle {
+            font-size: 13px;
+            color: #999;
+            padding: 0 15px 15px;
+        }
+        
+        /* 商家列表 */
+        .store-list {
+            padding: 0 15px;
+        }
+        
+        .store-item {
+            background-color: #fff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .store-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .store-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .store-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #fa541c;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .store-info {
+            padding: 15px;
+        }
+        
+        .store-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .store-name i {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+        
+        .store-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .store-details {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .store-detail {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .store-detail i {
+            color: #999;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+        
+        .store-detail-text {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .store-brands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .brand-tag {
+            background-color: #f0f7ff;
+            color: #1a5db5;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        /* 底部导航栏 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            display: flex;
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            text-decoration: none;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #1a5db5;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-text {
+            font-size: 12px;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .store-item {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 360px) {
+            .banner {
+                height: 140px;
+            }
+            
+            .store-image {
+                height: 160px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+                margin: 0 auto;
+            }
+            
+            .store-list {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .store-item {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部搜索栏 -->
+        <div class="header">
+            <div class="logo">建材商城</div>
+            <div class="search-box">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" class="search-input" placeholder="搜索商家、品牌或商品">
+            </div>
+        </div>
+        
+        <!-- 轮播图 -->
+        <div class="banner">
+            <div class="banner-content">
+                <div class="banner-title">建材一站式采购平台</div>
+                <div class="banner-desc">汇聚优质建材商家，提供专业装修解决方案</div>
+            </div>
+            <div class="banner-decoration"></div>
+        </div>
+        
+        <!-- 商家列表标题 -->
+        <div class="section-title">
+            推荐商家
+            <span style="font-size: 14px; color: #1a5db5; font-weight: normal;">查看全部 <i class="fas fa-angle-right"></i></span>
+        </div>
+        <div class="section-subtitle">已认证商家，品质保障</div>
+        
+        <!-- 商家列表 -->
+        <div class="store-list" id="storeList">
+            <!-- 商家列表将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <!-- 底部导航栏 -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active" data-tab="home">
+            <div class="nav-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="nav-text">首页</div>
+        </a>
+        <a href="#" class="nav-item" data-tab="order">
+            <div class="nav-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="nav-text">订单</div>
+        </a>
+        <a href="#" class="nav-item" data-tab="my">
+            <div class="nav-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="nav-text">我的</div>
+        </a>
+    </div>
+
+    <script>
+        // 商家数据
+        const stores = [
+            {
+                id: 1,
+                name: "马可波罗瓷砖专卖店",
+                description: "主营各类瓷砖、地板，提供专业铺贴服务",
+                image: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "08:30-20:00",
+                rating: 4.8,
+                brands: ["马可波罗", "诺贝尔", "东鹏"],
+                tag: "推荐"
+            },
+            {
+                id: 2,
+                name: "德高防水建材店",
+                description: "专业防水材料供应商，提供防水施工服务",
+                image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "09:00-19:00",
+                rating: 4.7,
+                brands: ["德高", "雨虹", "立邦"],
+                tag: "热门"
+            },
+            {
+                id: 3,
+                name: "欧派橱柜定制中心",
+                description: "整体橱柜定制，专业设计安装一站式服务",
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "08:00-20:00",
+                rating: 4.9,
+                brands: ["欧派", "索菲亚", "志邦"],
+                tag: "新品"
+            },
+            {
+                id: 4,
+                name: "多乐士油漆专营店",
+                description: "环保油漆、涂料销售，提供专业涂刷服务",
+                image: "https://images.unsplash.com/photo-1586023492120-9ae8a7fc2c3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "08:30-19:30",
+                rating: 4.6,
+                brands: ["多乐士", "立邦", "三棵树"],
+                tag: "促销"
+            },
+            {
+                id: 5,
+                name: "圣象地板体验馆",
+                description: "实木地板、复合地板销售安装，提供地板保养服务",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "09:00-20:00",
+                rating: 4.8,
+                brands: ["圣象", "大自然", "菲林格尔"],
+                tag: "品牌"
+            },
+            {
+                id: 6,
+                name: "九牧卫浴旗舰店",
+                description: "卫浴洁具、五金配件，提供安装维修服务",
+                image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                businessHours: "08:30-20:00",
+                rating: 4.7,
+                brands: ["九牧", "箭牌", "TOTO"],
+                tag: "热销"
+            }
+        ];
+        
+        // 生成商家列表
+        function generateStoreList() {
+            const storeListElement = document.getElementById('storeList');
+            storeListElement.innerHTML = '';
+            
+            stores.forEach(store => {
+                const storeItem = document.createElement('div');
+                storeItem.className = 'store-item';
+                storeItem.innerHTML = `
+                    <div class="store-image">
+                        <img src="${store.image}" alt="${store.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y4ZjhmOCIvPgo8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI2NjYyI+5Zu+54mH5ZCNPC90ZXh0Pgo8L3N2Zz4K'">
+                        ${store.tag ? `<div class="store-tag">${store.tag}</div>` : ''}
+                    </div>
+                    <div class="store-info">
+                        <div class="store-name">
+                            <i class="fas fa-star"></i> ${store.rating}
+                            ${store.name}
+                        </div>
+                        <div class="store-desc">${store.description}</div>
+                        <div class="store-details">
+                            <div class="store-detail">
+                                <i class="far fa-clock"></i>
+                                <div class="store-detail-text">${store.businessHours}</div>
+                            </div>
+                            <div class="store-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="store-detail-text">建材市场A区${store.id}号</div>
+                            </div>
+                        </div>
+                        <div class="store-brands">
+                            ${store.brands.map(brand => `<div class="brand-tag">${brand}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击事件
+                storeItem.addEventListener('click', function() {
+                    // alert(`进入 ${store.name} 详情页\n商家ID: ${store.id}\n营业时间: ${store.businessHours}\n主营品牌: ${store.brands.join(', ')}`);
+					location.assign('detail.html')
+                });
+                
+                storeListElement.appendChild(storeItem);
+            });
+        }
+        
+        // 底部导航切换
+        function setupBottomNav() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有active类
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // 为当前点击的项添加active类
+                    this.classList.add('active');
+                    
+                    const tab = this.getAttribute('data-tab');
+                    
+                    // 根据tab切换内容
+                    switch(tab) {
+                        case 'home':
+                            // 首页已显示
+                            break;
+                        case 'order':
+                            location.assign('order_list.html')
+                            // 实际应用中这里会加载订单页面内容
+                            break;
+                        case 'my':
+                            location.assign('my.html')
+                            // 实际应用中这里会加载我的页面内容
+                            break;
+                    }
+                });
+            });
+        }
+        
+        // 搜索功能
+        function setupSearch() {
+            const searchInput = document.querySelector('.search-input');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm.length === 0) {
+                    // 恢复所有商家
+                    generateStoreList();
+                    return;
+                }
+                
+                // 过滤商家
+                const filteredStores = stores.filter(store => 
+                    store.name.toLowerCase().includes(searchTerm) || 
+                    store.description.toLowerCase().includes(searchTerm) ||
+                    store.brands.some(brand => brand.toLowerCase().includes(searchTerm))
+                );
+                
+                // 更新商家列表显示
+                const storeListElement = document.getElementById('storeList');
+                storeListElement.innerHTML = '';
+                
+                if (filteredStores.length === 0) {
+                    storeListElement.innerHTML = `
+                        <div style="text-align: center; padding: 40px 20px; color: #999;">
+                            <i class="fas fa-search" style="font-size: 40px; margin-bottom: 15px;"></i>
+                            <div>未找到相关商家</div>
+                            <div style="font-size: 13px; margin-top: 10px;">请尝试其他关键词</div>
+                        </div>
+                    `;
+                } else {
+                    // 显示过滤后的商家
+                    filteredStores.forEach(store => {
+                        const storeItem = document.createElement('div');
+                        storeItem.className = 'store-item';
+                        storeItem.innerHTML = `
+                            <div class="store-image">
+                                <img src="${store.image}" alt="${store.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y4ZjhmOCIvPgo8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI2NjYyI+5Zu+54mH5ZCNPC90ZXh0Pgo8L3N2Zz4K'">
+                                ${store.tag ? `<div class="store-tag">${store.tag}</div>` : ''}
+                            </div>
+                            <div class="store-info">
+                                <div class="store-name">
+                                    <i class="fas fa-star"></i> ${store.rating}
+                                    ${store.name}
+                                </div>
+                                <div class="store-desc">${store.description}</div>
+                                <div class="store-details">
+                                    <div class="store-detail">
+                                        <i class="far fa-clock"></i>
+                                        <div class="store-detail-text">${store.businessHours}</div>
+                                    </div>
+                                    <div class="store-detail">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div class="store-detail-text">建材市场A区${store.id}号</div>
+                                    </div>
+                                </div>
+                                <div class="store-brands">
+                                    ${store.brands.map(brand => `<div class="brand-tag">${brand}</div>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                        
+                        storeItem.addEventListener('click', function() {
+                            
+							
+                        });
+                        
+                        storeListElement.appendChild(storeItem);
+                    });
+                }
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            generateStoreList();
+            setupBottomNav();
+            setupSearch();
+            
+            // 模拟加载更多
+            const loadMoreButton = document.createElement('div');
+            loadMoreButton.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <button id="loadMoreBtn" style="background: none; border: 1px solid #ddd; padding: 10px 30px; border-radius: 20px; color: #666; font-size: 14px;">加载更多商家</button>
+                </div>
+            `;
+            document.querySelector('.container').appendChild(loadMoreButton);
+            
+            document.getElementById('loadMoreBtn').addEventListener('click', function() {
+                alert('加载更多商家...');
+                // 实际应用中这里会请求更多商家数据
+            });
+        });
+    </script>
+</body>
+</html>

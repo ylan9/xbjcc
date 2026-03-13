@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>装修贷款申请</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px 100px;
+        }
+        
+        /* 顶部标题栏 */
+        .header {
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            font-size: 20px;
+            color: #333;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* 贷款信息卡片 */
+        .loan-info-card {
+            background: linear-gradient(135deg, #1a5db5 0%, #2a7de9 100%);
+            border-radius: 10px;
+            margin: 15px 0;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 93, 181, 0.2);
+        }
+        
+        .loan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .bank-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .bank-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .bank-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .loan-tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .loan-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .loan-desc {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .loan-features {
+            display: flex;
+            margin: 15px 0;
+        }
+        
+        .loan-feature {
+            flex: 1;
+            text-align: center;
+            padding: 0 5px;
+        }
+        
+        .feature-value {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .feature-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        /* 表单样式 */
+        .form-container {
+            background-color: #fff;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-section {
+            padding: 20px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 8px;
+            color: #1a5db5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-label.required:after {
+            content: " *";
+            color: #fa541c;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #1a5db5;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 93, 181, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #fa541c;
+        }
+        
+        .error-message {
+            color: #fa541c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        .form-select:focus {
+            border-color: #1a5db5;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 93, 181, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-input {
+            margin-right: 8px;
+        }
+        
+        .radio-label {
+            font-size: 14px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-textarea:focus {
+            border-color: #1a5db5;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 93, 181, 0.1);
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        /* 协议同意 */
+        .agreement {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+        
+        .agreement-checkbox {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .agreement-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .agreement-link {
+            color: #1a5db5;
+            text-decoration: none;
+        }
+        
+        .agreement-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* 提交按钮 */
+        .submit-section {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .submit-btn {
+            background-color: #1a5db5;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1554a0;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        /* 成功提示 */
+        .success-message {
+            display: none;
+            background-color: #f6ffed;
+            border: 1px solid #b7eb8f;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .success-icon {
+            color: #52c41a;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .success-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #52c41a;
+            margin-bottom: 10px;
+        }
+        
+        .success-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* 底部栏 */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loan-info-card, .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .form-col {
+                min-width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .form-col:last-child {
+                margin-bottom: 0;
+            }
+            
+            .loan-features {
+                flex-direction: column;
+            }
+            
+            .loan-feature {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="page-title">装修贷款申请</h1>
+        </div>
+        
+        <!-- 贷款信息卡片 -->
+        <div class="loan-info-card">
+            <div class="loan-header">
+                <div class="bank-logo">
+                    <div class="bank-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="bank-name">建设银行</div>
+                </div>
+                <div class="loan-tag">快速审批</div>
+            </div>
+            
+            <div class="loan-title">装修分期贷，月供低至888元起</div>
+            <div class="loan-desc">最高可贷50万，期限最长5年，最快1天放款</div>
+            
+            <div class="loan-features">
+                <div class="loan-feature">
+                    <div class="feature-value">3.6%起</div>
+                    <div class="feature-label">年化利率</div>
+                </div>
+                <div class="loan-feature">
+                    <div class="feature-value">1-5年</div>
+                    <div class="feature-label">贷款期限</div>
+                </div>
+                <div class="loan-feature">
+                    <div class="feature-value">50万</div>
+                    <div class="feature-label">最高额度</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 成功提交提示 -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="success-title">申请提交成功！</div>
+            <div class="success-desc">
+                您的装修贷款申请已成功提交，建设银行客户经理将在1个工作日内与您联系。<br>
+                请保持手机畅通，感谢您的申请！
+            </div>
+        </div>
+        
+        <!-- 申请表单 -->
+        <div class="form-container" id="applicationForm">
+            <!-- 个人信息 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-user"></i> 个人信息
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label required">申请人姓名</label>
+                        <input type="text" class="form-input" id="applicantName" placeholder="请输入您的姓名">
+                        <div class="error-message" id="nameError">请输入有效的姓名</div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <label class="form-label required">手机号码</label>
+                        <input type="tel" class="form-input" id="phoneNumber" placeholder="请输入您的手机号">
+                        <div class="error-message" id="phoneError">请输入有效的11位手机号码</div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label required">身份证号码</label>
+                        <input type="text" class="form-input" id="idCard" placeholder="请输入您的身份证号码">
+                        <div class="error-message" id="idCardError">请输入有效的身份证号码</div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <label class="form-label">电子邮箱</label>
+                        <input type="email" class="form-input" id="email" placeholder="选填，用于接收进度通知">
+                        <div class="error-message" id="emailError">请输入有效的电子邮箱地址</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 贷款信息 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-yen-sign"></i> 贷款信息
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label required">申请金额（元）</label>
+                        <input type="number" class="form-input" id="loanAmount" placeholder="请输入申请金额" min="10000" max="500000" value="100000">
+                        <div class="form-hint">申请范围：10,000 - 500,000元</div>
+                        <div class="error-message" id="amountError">请输入10,000-500,000之间的金额</div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <label class="form-label required">贷款期限</label>
+                        <select class="form-select" id="loanTerm">
+                            <option value="12">12个月（1年）</option>
+                            <option value="24" selected>24个月（2年）</option>
+                            <option value="36">36个月（3年）</option>
+                            <option value="48">48个月（4年）</option>
+                            <option value="60">60个月（5年）</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">贷款用途</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" class="radio-input" id="purpose1" name="loanPurpose" value="全屋装修" checked>
+                            <label class="radio-label" for="purpose1">全屋装修</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" class="radio-input" id="purpose2" name="loanPurpose" value="局部改造">
+                            <label class="radio-label" for="purpose2">局部改造</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" class="radio-input" id="purpose3" name="loanPurpose" value="厨房卫浴">
+                            <label class="radio-label" for="purpose3">厨房卫浴</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" class="radio-input" id="purpose4" name="loanPurpose" value="其他用途">
+                            <label class="radio-label" for="purpose4">其他用途</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 职业信息 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-briefcase"></i> 职业信息
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label required">工作单位</label>
+                        <input type="text" class="form-input" id="company" placeholder="请输入您的工作单位">
+                        <div class="error-message" id="companyError">请输入工作单位</div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <label class="form-label required">月收入（元）</label>
+                        <input type="number" class="form-input" id="monthlyIncome" placeholder="请输入您的月收入" min="3000" value="8000">
+                        <div class="error-message" id="incomeError">请输入有效的月收入（至少3000元）</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">职业类型</label>
+                    <select class="form-select" id="occupation">
+                        <option value="">请选择职业类型</option>
+                        <option value="企业职员">企业职员</option>
+                        <option value="公务员/事业单位">公务员/事业单位</option>
+                        <option value="个体工商户">个体工商户</option>
+                        <option value="自由职业者">自由职业者</option>
+                        <option value="其他">其他</option>
+                    </select>
+                    <div class="error-message" id="occupationError">请选择职业类型</div>
+                </div>
+            </div>
+            
+            <!-- 补充信息 -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i> 补充信息
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">申请说明（选填）</label>
+                    <textarea class="form-textarea" id="additionalInfo" placeholder="请简要说明您的装修计划、预算或其他需要说明的情况"></textarea>
+                </div>
+                
+                <div class="agreement">
+                    <input type="checkbox" class="agreement-checkbox" id="agreeTerms">
+                    <label for="agreeTerms" class="agreement-text">
+                        我已阅读并同意
+                        <a href="#" class="agreement-link">《个人信息授权协议》</a>
+                        和
+                        <a href="#" class="agreement-link">《贷款服务协议》</a>
+                        ，同意建设银行根据法律法规和监管要求收集、使用、保存、加工、传输我的个人信息，用于贷款审批、风险管理等与贷款服务相关的用途。
+                    </label>
+                </div>
+                <div class="error-message" id="agreementError">请阅读并同意相关协议</div>
+            </div>
+            
+            <!-- 提交按钮 -->
+            <div class="submit-section">
+                <button class="submit-btn" id="submitBtn">提交申请</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部栏 -->
+    <div class="footer-bar">
+        <div style="font-size: 12px; color: #999; text-align: center;">
+            <p>建设银行客服热线：95533 | 服务时间：工作日 9:00-18:00</p>
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const applicationForm = document.getElementById('applicationForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // 表单字段
+        const formFields = {
+            applicantName: document.getElementById('applicantName'),
+            phoneNumber: document.getElementById('phoneNumber'),
+            idCard: document.getElementById('idCard'),
+            email: document.getElementById('email'),
+            loanAmount: document.getElementById('loanAmount'),
+            loanTerm: document.getElementById('loanTerm'),
+            company: document.getElementById('company'),
+            monthlyIncome: document.getElementById('monthlyIncome'),
+            occupation: document.getElementById('occupation'),
+            additionalInfo: document.getElementById('additionalInfo'),
+            agreeTerms: document.getElementById('agreeTerms')
+        };
+        
+        // 错误信息元素
+        const errorMessages = {
+            nameError: document.getElementById('nameError'),
+            phoneError: document.getElementById('phoneError'),
+            idCardError: document.getElementById('idCardError'),
+            emailError: document.getElementById('emailError'),
+            amountError: document.getElementById('amountError'),
+            companyError: document.getElementById('companyError'),
+            incomeError: document.getElementById('incomeError'),
+            occupationError: document.getElementById('occupationError'),
+            agreementError: document.getElementById('agreementError')
+        };
+        
+        // 验证函数
+        function validateField(fieldName, value) {
+            switch(fieldName) {
+                case 'applicantName':
+                    return value.trim().length >= 2 && value.trim().length <= 20;
+                    
+                case 'phoneNumber':
+                    const phoneRegex = /^1[3-9]\d{9}$/;
+                    return phoneRegex.test(value);
+                    
+                case 'idCard':
+                    const idCardRegex = /^[1-9]\d{5}(19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/;
+                    return idCardRegex.test(value);
+                    
+                case 'email':
+                    if (!value.trim()) return true; // 邮箱可选
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    return emailRegex.test(value);
+                    
+                case 'loanAmount':
+                    const amount = parseInt(value);
+                    return amount >= 10000 && amount <= 500000;
+                    
+                case 'company':
+                    return value.trim().length > 0;
+                    
+                case 'monthlyIncome':
+                    const income = parseInt(value);
+                    return income >= 3000;
+                    
+                case 'occupation':
+                    return value.trim().length > 0;
+                    
+                case 'agreeTerms':
+                    return formFields.agreeTerms.checked;
+                    
+                default:
+                    return true;
+            }
+        }
+        
+        // 显示错误信息
+        function showError(fieldName, show) {
+            const errorKey = fieldName + 'Error';
+            if (errorMessages[errorKey]) {
+                errorMessages[errorKey].style.display = show ? 'block' : 'none';
+                if (show) {
+                    formFields[fieldName].classList.add('error');
+                } else {
+                    formFields[fieldName].classList.remove('error');
+                }
+            }
+        }
+        
+        // 验证单个字段
+        function validateSingleField(fieldName) {
+            const isValid = validateField(fieldName, formFields[fieldName].value);
+            showError(fieldName, !isValid);
+            return isValid;
+        }
+        
+        // 验证整个表单
+        function validateForm() {
+            let isValid = true;
+            
+            // 验证所有必填字段
+            for (const fieldName in formFields) {
+                if (fieldName !== 'email' && fieldName !== 'additionalInfo') {
+                    const fieldValid = validateSingleField(fieldName);
+                    if (!fieldValid) isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+        
+        // 表单字段变更事件监听
+        for (const fieldName in formFields) {
+            if (formFields[fieldName].type !== 'checkbox') {
+                formFields[fieldName].addEventListener('blur', function() {
+                    validateSingleField(fieldName);
+                });
+            }
+        }
+        
+        // 协议复选框事件监听
+        formFields.agreeTerms.addEventListener('change', function() {
+            showError('agreeTerms', !this.checked);
+        });
+        
+        // 提交按钮点击事件
+        submitBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 验证表单
+            if (!validateForm()) {
+                alert('请检查表单中的错误信息');
+                return;
+            }
+            
+            // 收集表单数据
+            const formData = {
+                申请人姓名: formFields.applicantName.value,
+                手机号码: formFields.phoneNumber.value,
+                身份证号码: formFields.idCard.value,
+                电子邮箱: formFields.email.value || '未填写',
+                申请金额: formFields.loanAmount.value + '元',
+                贷款期限: formFields.loanTerm.options[formFields.loanTerm.selectedIndex].text,
+                贷款用途: document.querySelector('input[name="loanPurpose"]:checked').value,
+                工作单位: formFields.company.value,
+                月收入: formFields.monthlyIncome.value + '元',
+                职业类型: formFields.occupation.options[formFields.occupation.selectedIndex].text,
+                申请说明: formFields.additionalInfo.value || '未填写',
+                同意协议: formFields.agreeTerms.checked ? '是' : '否',
+                申请时间: new Date().toLocaleString('zh-CN')
+            };
+            
+            // 显示加载状态
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中...';
+            
+            // 模拟API请求
+            setTimeout(() => {
+                // 隐藏表单，显示成功消息
+                applicationForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // 在控制台输出表单数据（模拟提交）
+                console.log('装修贷款申请已提交:', formData);
+                
+                // 实际应用中，这里应该发送数据到服务器
+                // fetch('/api/loan-application', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify(formData)
+                // })
+                // .then(response => response.json())
+                // .then(data => {
+                //     console.log('成功:', data);
+                //     applicationForm.style.display = 'none';
+                //     successMessage.style.display = 'block';
+                // })
+                // .catch((error) => {
+                //     console.error('错误:', error);
+                //     alert('提交失败，请稍后重试');
+                //     submitBtn.disabled = false;
+                //     submitBtn.textContent = '提交申请';
+                // });
+            }, 1500);
+        });
+        
+        // 初始化表单验证
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认值
+            formFields.applicantName.value = '张先生';
+            formFields.phoneNumber.value = '13888888888';
+            formFields.idCard.value = '110101199001011234';
+            formFields.company.value = '建材市场有限公司';
+            
+            // 计算月供
+            function calculateMonthlyPayment() {
+                const amount = parseInt(formFields.loanAmount.value) || 100000;
+                const term = parseInt(formFields.loanTerm.value) || 24;
+                const annualRate = 0.036; // 年化利率3.6%
+                const monthlyRate = annualRate / 12;
+                
+                // 等额本息计算公式
+                const monthlyPayment = amount * monthlyRate * Math.pow(1 + monthlyRate, term) / 
+                                     (Math.pow(1 + monthlyRate, term) - 1);
+                
+                return monthlyPayment.toFixed(2);
+            }
+            
+            // 更新贷款信息卡片
+            function updateLoanInfo() {
+                const amount = parseInt(formFields.loanAmount.value) || 100000;
+                const term = parseInt(formFields.loanTerm.value) || 24;
+                const monthlyPayment = calculateMonthlyPayment();
+                
+                // 更新卡片信息
+                const loanTitle = document.querySelector('.loan-title');
+                const loanDesc = document.querySelector('.loan-desc');
+                
+                loanTitle.textContent = `装修分期贷，月供${monthlyPayment}元起`;
+                loanDesc.textContent = `申请金额：${amount.toLocaleString()}元，期限：${term}个月`;
+                
+                // 更新特征值
+                const featureValues = document.querySelectorAll('.feature-value');
+                if (featureValues.length >= 3) {
+                    featureValues[0].textContent = '3.6%起';
+                    featureValues[1].textContent = `${term}个月`;
+                    featureValues[2].textContent = `${amount.toLocaleString()}元`;
+                }
+            }
+            
+            // 监听贷款金额和期限变化
+            formFields.loanAmount.addEventListener('input', updateLoanInfo);
+            formFields.loanTerm.addEventListener('change', updateLoanInfo);
+            
+            // 初始化计算
+            updateLoanInfo();
+            
+            // 返回按钮事件
+            const backButton = document.querySelector('.back-btn');
+            backButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('确定要离开吗？您的表单数据将不会被保存。')) {
+                    window.history.back();
+                }
+            });
+            
+            // 协议链接点击事件
+            const agreementLinks = document.querySelectorAll('.agreement-link');
+            agreementLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('在实际应用中，这里会跳转到协议详情页面');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

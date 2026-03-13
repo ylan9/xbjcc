@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>建行合约账户</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+            padding-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0052a3 0%, #1e7bc9 100%);
+            color: white;
+            padding: 20px 15px 25px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 82, 163, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .account-summary {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .account-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .account-title .icon {
+            width: 24px;
+            height: 24px;
+            background-color: #0052a3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .account-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .info-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .balance-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f5222d;
+        }
+        
+        .card-number {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        
+        .withdrawals-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .records-count {
+            font-size: 14px;
+            color: #666;
+            background-color: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        
+        .records-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: #f8f9fa;
+        }
+        
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 15px 10px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-success {
+            background-color: #f6ffed;
+            color: #52c41a;
+            border: 1px solid #b7eb8f;
+        }
+        
+        .status-pending {
+            background-color: #fff7e6;
+            color: #fa8c16;
+            border: 1px solid #ffd591;
+        }
+        
+        .status-failed {
+            background-color: #f5f5f5;
+            color: #8c8c8c;
+            border: 1px solid #d9d9d9;
+        }
+        
+        .amount {
+            font-weight: 600;
+        }
+        
+        .bank-card {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .contract-id {
+            color: #0052a3;
+            font-weight: 500;
+        }
+        
+        .load-more {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .load-more-btn {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .load-more-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .header {
+                padding: 15px 10px 20px;
+            }
+            
+            .account-summary, .withdrawals-section {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+            
+            .balance-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>建行合约账户</h1>
+            <p>安全、便捷的合约资金管理</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="account-summary">
+            <div class="account-title">
+                <div class="icon">CCB</div>
+                <span>账户概要</span>
+            </div>
+            <div class="account-info">
+                <div class="info-row">
+                    <div class="info-label">合约账户卡号</div>
+                    <div class="info-value card-number">6217 0088 8800 1234 567</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">账户余额</div>
+                    <div class="info-value balance-value">¥ 85,430.00</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">账户状态</div>
+                    <div class="info-value">正常</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="withdrawals-section">
+            <div class="section-header">
+                <div class="section-title">提款记录</div>
+                <div class="records-count">最近10条</div>
+            </div>
+            
+            <div class="records-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>合同编号</th>
+                            <th>金额</th>
+                            <th>日期</th>
+                            <th>状态</th>
+                            <th>银行卡号</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body">
+                        <!-- 记录将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="load-more">
+                <button class="load-more-btn" id="load-more">查看更多记录</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>中国建设银行 版权所有 © 2026</p>
+            <p>客户服务热线：95533</p>
+        </div>
+    </div>
+
+    <script>
+        // 模拟提款记录数据
+        const withdrawalRecords = [
+            {
+                contractId: "HT20260308001",
+                amount: 5000.00,
+                date: "2026-03-08",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260305012",
+                amount: 3200.50,
+                date: "2026-03-05",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260302008",
+                amount: 12000.00,
+                date: "2026-03-02",
+                status: "pending",
+                statusText: "处理中",
+                bankCard: "6217 0088 **** 5678"
+            },
+            {
+                contractId: "HT20260228015",
+                amount: 800.00,
+                date: "2026-02-28",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260225022",
+                amount: 4500.00,
+                date: "2026-02-25",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 8765"
+            },
+            {
+                contractId: "HT20260222007",
+                amount: 6300.00,
+                date: "2026-02-22",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260218033",
+                amount: 250.00,
+                date: "2026-02-18",
+                status: "failed",
+                statusText: "失败",
+                bankCard: "6217 0088 **** 9876"
+            },
+            {
+                contractId: "HT20260215019",
+                amount: 9800.00,
+                date: "2026-02-15",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260212011",
+                amount: 1500.00,
+                date: "2026-02-12",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 4321"
+            },
+            {
+                contractId: "HT20260209005",
+                amount: 7200.00,
+                date: "2026-02-09",
+                status: "success",
+                statusText: "已到账",
+                bankCard: "6217 0088 **** 3456"
+            }
+        ];
+        
+        // 获取状态对应的CSS类
+        function getStatusClass(status) {
+            switch(status) {
+                case 'success': return 'status-success';
+                case 'pending': return 'status-pending';
+                case 'failed': return 'status-failed';
+                default: return 'status-pending';
+            }
+        }
+        
+        // 渲染提款记录表格
+        function renderRecords(records) {
+            const recordsBody = document.getElementById('records-body');
+            recordsBody.innerHTML = '';
+            
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td><span class="contract-id">${record.contractId}</span></td>
+                    <td class="amount">¥ ${record.amount.toLocaleString('zh-CN', {minimumFractionDigits: 2})}</td>
+                    <td>${record.date}</td>
+                    <td><span class="status ${getStatusClass(record.status)}">${record.statusText}</span></td>
+                    <td><span class="bank-card">${record.bankCard}</span></td>
+                `;
+                
+                recordsBody.appendChild(row);
+            });
+        }
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始渲染所有记录
+            renderRecords(withdrawalRecords);
+            
+            // 加载更多按钮点击事件
+            document.getElementById('load-more').addEventListener('click', function() {
+                // 在实际应用中，这里会从服务器加载更多数据
+                // 此处仅模拟一个提示
+                alert('在实际应用中，这里会从服务器加载更多提款记录数据。');
+            });
+        });
+    </script>
+</body>
+</html>

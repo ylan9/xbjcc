@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>订单列表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+            color: white;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .header-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 5px;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .filter-btn i {
+            margin-right: 4px;
+        }
+        
+        .order-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .order-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+        
+        .order-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .order-id {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+        }
+        
+        .order-time {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .order-status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fff7e6;
+            color: #fa8c16;
+        }
+        
+        .status-processing {
+            background-color: #e6f7ff;
+            color: #1890ff;
+        }
+        
+        .status-completed {
+            background-color: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .status-cancelled {
+            background-color: #f5f5f5;
+            color: #8c8c8c;
+        }
+        
+        .order-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .order-label {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .order-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .order-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f5222d;
+        }
+        
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .customer-name {
+            font-weight: 500;
+        }
+        
+        .customer-phone {
+            color: #1890ff;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #f0f0f0;
+            margin: 10px 0;
+        }
+        
+        .order-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-btn {
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .view-detail {
+            background-color: #f0f0f0;
+            color: #666;
+        }
+        
+        .view-detail:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .contact {
+            background-color: #1890ff;
+            color: white;
+        }
+        
+        .contact:hover {
+            background-color: #40a9ff;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #d9d9d9;
+        }
+        
+        .empty-text {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .empty-subtext {
+            font-size: 14px;
+            color: #bfbfbf;
+        }
+        
+        .tab-bar {
+            background-color: white;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            padding: 10px 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.2s;
+        }
+        
+        .tab-item.active {
+            color: #1890ff;
+        }
+        
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .tab-text {
+            font-size: 12px;
+        }
+        
+        .filter-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .filter-content {
+            background-color: white;
+            width: 80%;
+            max-width: 300px;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-option input {
+            margin-right: 10px;
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .filter-btn-secondary, .filter-btn-primary {
+            padding: 8px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .filter-btn-secondary {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+        
+        .filter-btn-primary {
+            background-color: #1890ff;
+            color: white;
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .order-card {
+                padding: 12px;
+            }
+            
+            .order-id {
+                font-size: 14px;
+            }
+            
+            .order-amount {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>订单列表</h1>
+        <div class="header-actions">
+            <button class="filter-btn" id="filter-btn">
+                <i>🔍</i> 筛选
+            </button>
+			<button class="filter-btn" id="msg-btn" onclick="location.assign('msg_list.html')" style="margin-left: 6px;">
+				<span style="width:8px;height:8px;background-color: #f00;margin: 0 2px;border-radius: 4px;"></span>
+			    消息通知
+			</button>
+        </div>
+    </div>
+    
+    <div class="order-container" id="order-container">
+        <!-- 订单列表将通过JavaScript动态生成 -->
+    </div>
+    
+    <div class="tab-bar">
+        <a href="#" class="tab-item active" id="tab-orders">
+            <div class="tab-icon">📦</div>
+            <div class="tab-text">订单</div>
+        </a>
+        <a href="#" class="tab-item" id="tab-profile">
+            <div class="tab-icon">👤</div>
+            <div class="tab-text">我的</div>
+        </a>
+    </div>
+    
+    <div class="filter-panel" id="filter-panel">
+        <div class="filter-content">
+            <div class="filter-title">筛选订单</div>
+            <div class="filter-options">
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-pending" checked>
+                    <label for="filter-pending">待处理</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-processing" checked>
+                    <label for="filter-processing">处理中</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-completed" checked>
+                    <label for="filter-completed">已完成</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="filter-cancelled" checked>
+                    <label for="filter-cancelled">已取消</label>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="filter-btn-secondary" id="filter-reset">重置</button>
+                <button class="filter-btn-primary" id="filter-apply">应用</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+		
+        // 模拟订单数据
+        const ordersData = [
+            {
+                id: "ORD20260310001",
+                status: "pending",
+                statusText: "待支付",
+                amount: 158.50,
+                customerName: "张明",
+                customerPhone: "138****1234",
+                orderTime: "2026-03-10 14:30",
+                customerId: "CUST001"
+            },
+            {
+                id: "ORD20260309005",
+                status: "processing",
+                statusText: "处理中",
+                amount: 2450.00,
+                customerName: "李华",
+                customerPhone: "139****5678",
+                orderTime: "2026-03-09 10:15",
+                customerId: "CUST002"
+            },
+            {
+                id: "ORD20260308012",
+                status: "completed",
+                statusText: "已完成",
+                amount: 899.00,
+                customerName: "王芳",
+                customerPhone: "136****9012",
+                orderTime: "2026-03-08 16:45",
+                customerId: "CUST003"
+            },
+            {
+                id: "ORD20260307008",
+                status: "cancelled",
+                statusText: "已取消",
+                amount: 520.00,
+                customerName: "刘伟",
+                customerPhone: "137****3456",
+                orderTime: "2026-03-07 09:20",
+                customerId: "CUST004"
+            },
+            {
+                id: "ORD20260306003",
+                status: "completed",
+                statusText: "已完成",
+                amount: 123.80,
+                customerName: "陈静",
+                customerPhone: "135****7890",
+                orderTime: "2026-03-06 11:10",
+                customerId: "CUST005"
+            },
+            {
+                id: "ORD20260305015",
+                status: "processing",
+                statusText: "处理中",
+                amount: 3560.00,
+                customerName: "赵强",
+                customerPhone: "188****2345",
+                orderTime: "2026-03-05 15:30",
+                customerId: "CUST006"
+            },
+            {
+                id: "ORD20260304022",
+                status: "pending",
+                statusText: "待处理",
+                amount: 78.90,
+                customerName: "孙丽",
+                customerPhone: "186****6789",
+                orderTime: "2026-03-04 13:25",
+                customerId: "CUST007"
+            },
+            {
+                id: "ORD20260303011",
+                status: "completed",
+                statusText: "已完成",
+                amount: 2100.00,
+                customerName: "周涛",
+                customerPhone: "181****0123",
+                orderTime: "2026-03-03 17:40",
+                customerId: "CUST008"
+            }
+        ];
+        
+        // 获取状态对应的CSS类
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pending': return 'status-pending';
+                case 'processing': return 'status-processing';
+                case 'completed': return 'status-completed';
+                case 'cancelled': return 'status-cancelled';
+                default: return 'status-pending';
+            }
+        }
+        
+        // 渲染订单列表
+        function renderOrders(orders) {
+            const orderContainer = document.getElementById('order-container');
+            
+            if (orders.length === 0) {
+                orderContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <div class="empty-text">暂无订单</div>
+                        <div class="empty-subtext">您还没有相关订单</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let ordersHTML = '<div class="order-list">';
+            
+            orders.forEach(order => {
+                ordersHTML += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">${order.id}</div>
+                            <div class="order-status ${getStatusClass(order.status)}">${order.statusText}</div>
+                        </div>
+                        
+                        <div class="order-content">
+                            <div class="order-row">
+                                <div class="order-label">订单金额</div>
+                                <div class="order-value order-amount">¥ ${order.amount.toLocaleString('zh-CN', {minimumFractionDigits: 2})}</div>
+                            </div>
+                            
+                            <div class="order-row">
+                                <div class="order-label">客户信息</div>
+                                <div class="order-value customer-info">
+                                    <span class="customer-name">${order.customerName}</span>
+                                    <span class="customer-phone">${order.customerPhone}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <div class="order-row">
+                                <div class="order-label">下单时间</div>
+                                <div class="order-value">${order.orderTime}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <button class="action-btn view-detail" data-order="${order.id}">查看详情</button>
+                            <button class="action-btn contact" data-phone="${order.customerPhone}">联系客户</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            ordersHTML += '</div>';
+            orderContainer.innerHTML = ordersHTML;
+            
+            // 为按钮添加事件监听器
+            document.querySelectorAll('.view-detail').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const orderId = this.getAttribute('data-order');
+                    alert(`查看订单 ${orderId} 的详情\n\n在实际应用中，这里会跳转到订单详情页面。`);
+                });
+            });
+            
+            document.querySelectorAll('.contact').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const phone = this.getAttribute('data-phone');
+                    alert(`联系客户电话: ${phone}\n\n在实际应用中，这里会调用电话拨号功能。`);
+                });
+            });
+        }
+        
+        // 筛选订单
+        function filterOrders() {
+            const statusFilters = {
+                pending: document.getElementById('filter-pending').checked,
+                processing: document.getElementById('filter-processing').checked,
+                completed: document.getElementById('filter-completed').checked,
+                cancelled: document.getElementById('filter-cancelled').checked
+            };
+            
+            const filteredOrders = ordersData.filter(order => {
+                return statusFilters[order.status];
+            });
+            
+            renderOrders(filteredOrders);
+        }
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始渲染所有订单
+            renderOrders(ordersData);
+            
+            // 筛选按钮点击事件
+            document.getElementById('filter-btn').addEventListener('click', function() {
+                document.getElementById('filter-panel').style.display = 'flex';
+            });
+            
+            // 筛选面板关闭事件
+            document.getElementById('filter-panel').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // 筛选重置按钮
+            document.getElementById('filter-reset').addEventListener('click', function() {
+                document.getElementById('filter-pending').checked = true;
+                document.getElementById('filter-processing').checked = true;
+                document.getElementById('filter-completed').checked = true;
+                document.getElementById('filter-cancelled').checked = true;
+            });
+            
+            // 筛选应用按钮
+            document.getElementById('filter-apply').addEventListener('click', function() {
+                filterOrders();
+                document.getElementById('filter-panel').style.display = 'none';
+            });
+            
+            // 选项卡切换
+            document.getElementById('tab-orders').addEventListener('click', function(e) {
+                e.preventDefault();
+                // 当前已在订单页，无需切换
+            });
+            
+            document.getElementById('tab-profile').addEventListener('click', function(e) {
+                e.preventDefault();
+                // alert('"我的"页面功能尚未实现\n\/n在实际应用中，这里会跳转到个人中心页面。');
+                location.assign('mch_my.html')
+                // 切换选项卡激活状态
+                document.getElementById('tab-orders').classList.remove('active');
+                document.getElementById('tab-profile').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
